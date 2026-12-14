@@ -70,7 +70,7 @@
 	PLUGIN(function(exports) {
 		exports.submit = function() {
 			var model = exports.form;
-			exports.tapi('feedback_update/{id} ERROR'.arg(model), { iscomplete: true }, function() {
+			exports.tapi('Feedback|update ERROR', { id: model.id, iscomplete: true }, function() {
 				exports.set('iscomplete', true);
 				exports.set('updatedby', user.name);
 				exports.caller && exports.caller.exec('refresh');

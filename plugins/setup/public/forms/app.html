@@ -19,27 +19,29 @@
 
 	<nav>
 		<ui-bind path="?.meta" config="show .A;hide .B">
-			<button class="exec" data-exec="?/copy" title="@(Copy settings)"><i class="ti ti-copy nmr"></i></button>
-			<button class="exec" data-exec="?/paste" title="@(Paste settings)"><i class="ti ti-paste nmr"></i></button>
+			<button class="exec" data-exec="?/copy"><i class="ti ti-copy"></i>@(Copy)</button>
+			<button class="exec" data-exec="?/paste"><i class="ti ti-paste"></i>@(Paste)</button>
 			<button class="exec A hidden" data-exec="?/sync"><i class="ti ti-sync"></i>@(Synchronize)</button>
 			<button class="exec B hidden" data-exec="?/import"><i class="ti ti-file-import"></i>@(Import)</button>
 		</ui-bind>
 	</nav>
 
-	<div class="padding">
+	<div class="padding bg-smoke">
 
 		<div class="m">
-			<ui-component name="input" path="?.name" config="innerlabel:1;required:1;placeholder:@(Enter application name)">@(Name)</ui-component>
+			<ui-component name="input" path="?.name" config="required:1;placeholder:@(Enter application name)">@(Name)</ui-component>
 		</div>
 
-		<div class="m">
-			<ui-component name="input" path="?.url" config="innerlabel:1;required:1;type:url" default="'https://'">@(URL address)</ui-component>
+		<div>
+			<ui-component name="input" path="?.url" config="required:1;type:url" default="'https://'">@(URL address)</ui-component>
 			<ui-bind path="?.meta" config="show;template">
 				<script type="text/html">
 					<div class="help"><b>@(Origin:)</b> <a href="{{ value }}" target="_blank">{{ value }}</a></div>
 				</script>
 			</ui-bind>
 		</div>
+	</div>
+	<div class="padding">
 
 		<div class="m">
 			<ui-component name="input" path="?.isbookmark" config="type:checkbox" default="false">@(Set as a bookmark)</ui-component>
@@ -247,7 +249,7 @@
 			if (!model.permissions.findItem('value', 'admin'))
 				model.permissions.unshift({ name: 'Admin', value: 'admin' });
 
-			exports.tapi((model.id ? ('apps_update/' + model.id) : 'apps_create') + ' @showloading', model, ERROR(function() {
+			exports.tapi((model.id ? ('Apps|update') : 'Apps|create') + ' @showloading', model, ERROR(function() {
 				SETTER('loading/hide');
 				hide();
 				exports.caller && exports.caller.exec('refresh');
@@ -275,7 +277,7 @@
 
 		exports.sync = function() {
 			var model = exports.model;
-			exports.tapi(QUERIFY('apps_download', { url: model.meta }) + ' @showloading ERROR', function(response) {
+			exports.tapi(QUERIFY('Apps|download', { url: model.meta }) + ' @showloading ERROR', function(response) {
 
 				var prevpermissions = model.permissions || EMPTYARRAY;
 
@@ -302,7 +304,7 @@
 				else
 					model.allow = '';
 
-				SETTER('loading/hide');
+				FLAGS('@hideloading @done');
 				exports.upd();
 			});
 		};

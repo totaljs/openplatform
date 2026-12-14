@@ -59,9 +59,13 @@ CREATE TABLE "op"."tbl_user" (
 	"isonline" bool DEFAULT false,
 	"isprocessed" bool DEFAULT false,
 	"isremoved" bool DEFAULT false,
+	"is2fa" bool DEFAULT false,
+	"code" text,
 	"cache" json,
 	"cachefilter" _text,
 	"dtbirth" date,
+	"dtcode" timestamp,
+	"dttoken" timestamp,
 	"dtnotified" timestamp,
 	"dtlogged" timestamp,
 	"dtprocessed" timestamp,
@@ -73,6 +77,9 @@ CREATE TABLE "op"."tbl_user" (
 );
 
 COMMENT ON COLUMN "op"."tbl_user"."checksum" IS 'It can help with synchronization users from difference sources';
+COMMENT ON COLUMN "op"."tbl_user"."code" IS 'The last two-factor authentication code';
+COMMENT ON COLUMN "op"."tbl_user"."dtcode" IS 'When the two-factor authentication code was created';
+COMMENT ON COLUMN "op"."tbl_user"."dttoken" IS 'Expiration of the token (links in Welcome and Reset password emails)';
 COMMENT ON COLUMN "op"."tbl_user"."isprocessed" IS 'Was the record processed by 3rd party system?';
 
 CREATE TABLE "op"."tbl_session" (
@@ -281,7 +288,8 @@ CREATE OR REPLACE VIEW op.view_user AS
 		a.dtupdated,
 		a.dtnotified,
 		array_to_string(ARRAY(SELECT b.name FROM op.tbl_group b WHERE (b.id IN (SELECT c.groupid FROM op.tbl_user_group c WHERE c.userid = a.id))), ', '::text) AS groups,
-		a.isonline
+		a.isonline,
+		a.is2fa
 	FROM op.tbl_user a
 		WHERE a.isremoved = false;
 
@@ -313,9 +321,9 @@ INSERT INTO "op"."cl_config" ("id", "value", "type", "name") VALUES
 	('$tms', 'false', 'boolean', 'Allow TMS'),
 	('allow_token', 'false', 'boolean', 'Allow API'),
 	('newtab', 'false', 'boolean', 'Open external and bookmarks in new tab/window'),
-	('cdn', 'https://cdn.componentator.com/', 'string', 'CDN'),
+	('cdn', '/cdn', 'string', 'CDN'),
 	('color', '#4285F4', 'string', 'Color'),
-	('icon', '/icon.png', 'string', 'Icon'),
+	('icon', '', 'string', 'Icon'),
 	('id', '{id}', 'string', 'ID'),
 	('language', 'eu', 'string', 'A default language'),
 	('mail_from', '', 'string', 'Sender address'),

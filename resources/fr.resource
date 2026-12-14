@@ -271,3 +271,27 @@ T1s93dvh     : Enable API
 Ttv3f05      : Endpoint
 T19ewry0     : Language
 T1h2tt0h     : Default
+T12khhw1     : Mot de passe actuel requis
+T1dwtg0o     : Trop de tentatives, nouvel essai possible plus tard
+T5mcvij      : Mot de passe actuel non valide
+Trtm7gk      : L'authentification à deux facteurs nécessite un serveur de messagerie configuré
+T1r9dfdw     : Le lien a expiré, un nouveau lien est disponible via la réinitialisation du mot de passe
+Tcdn6f7      : Le code de vérification ne peut pas être envoyé car le serveur de messagerie n'est pas configuré. Contacter l'administrateur.
+T1detyxs     : Code de vérification non valide.
+T3q47i3      : Le code de vérification a expiré.
+Tdte2m8      : Code de vérification
+T123q07      : Le code de vérification n'a pas pu être envoyé, nouvel essai possible plus tard
+Tupeedf      : Un code de vérification a été envoyé par courriel. Saisir le code dans le champ ci-dessous.
+T12p5036     : Code de vérification
+T1h8u4zo     : Envoyer un nouveau code
+Tfdpcnr      : Utiliser un autre compte
+Tvd6ci5      : Un nouveau code de vérification a été envoyé par courriel.
+Teouru3      : Activer l'authentification à deux facteurs
+T2nvg3r      : Saisir le mot de passe actuel
+Ttrq7wi      : Mot de passe actuel
+T1uhrvdd     : Le mot de passe est requis pour modifier l'adresse e-mail ou désactiver l'authentification à deux facteurs.
+T1cffni1     : Le serveur de messagerie est requis car certains comptes utilisent l'authentification à deux facteurs
+Ty9z5oo      : Authentification à deux facteurs
+T1ehwh0f     : Le code de vérification ci-dessous permet de terminer la connexion.
+Te1zg8v      : En l'absence de tentative de connexion, ce courriel peut être ignoré.
+T12st        : 2FA

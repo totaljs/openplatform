@@ -22,8 +22,9 @@
 				{ name: 'language', text: '@(Language)', width: 100, align: 1 },
 				{ name: 'sa', text: '@(Admin)', width: 120, type: 'boolean', options: '#boolean' },
 				{ name: 'isonline', text: '@(Online)', width: 120, type: 'boolean', options: '#boolean' },
+				{ name: 'is2fa', text: '@(2FA)', width: 120, type: 'boolean', options: '#boolean' },
 				{ name: 'isconfirmed', text: '@(Confirmed)', width: 120, type: 'boolean', options: '#boolean' },
-				{ name: 'isdisabled', text: '@(Disabled)', width: 120, type: 'boolean', options: '#boolean' },
+				{ name: 'isdisabled', text: '@(Banned)', width: 120, type: 'boolean', options: '#boolean' },
 				{ name: 'isinactive', text: '@(Inactive)', width: 120, type: 'boolean', options: '#boolean' },
 				{ name: 'dtlogged', text: '@(Logged)', align: 1, template: '{{ dtlogged | time }}', type: 'date' },
 				{ name: 'dtupdated', text: '@(Updated)', align: 1, format: '[date]', type: 'date' },
@@ -57,7 +58,7 @@
 		var loaded = false;
 
 		exports.reload = function() {
-			exports.tapi('groups', '%groups');
+			exports.tapi('Groups|list', '%groups');
 			loaded && exports.refresh();
 		};
 
@@ -70,7 +71,7 @@
 				filter = {};
 			filter.sort = sort;
 			filter.page = page;
-			exports.tapi(QUERIFY('users', filter) + ' ERROR @showloading', 'list @hideloading');
+			exports.tapi(QUERIFY('Users|list', filter) + ' ERROR @showloading', 'list @hideloading');
 			loaded = true;
 		};
 
@@ -80,7 +81,7 @@
 		};
 
 		exports.detail = function(row) {
-			exports.tapi('users_read/' + ATTRD(row) + ' ERROR @showloading', function(response) {
+			exports.tapi('Users|read ERROR @showloading', { 'id': ATTRD(row) }, function(response) {
 				SET('formuser @reset @hideloading', response);
 				SET('common.form', 'formuser');
 			});
@@ -91,7 +92,7 @@
 			if (model.checked.length) {
 				EXEC('-approve/show', '@(Are you sure you want to remove selected users?)', '@(Remove)', function() {
 					model.checked.wait(function(item, next) {
-						exports.tapi('users_remove/{id}'.arg(item), next);
+						exports.tapi('Users|remove', { id: item.id }, next);
 					}, function() {
 						EXEC('-notify/success', '@(Done.)');
 						exports.refresh();
@@ -107,7 +108,7 @@
 				EXEC('-loading/show');
 				model.checked.wait(function(item, next) {
 					list.wait(function(groupid, resume) {
-						exports.tapi(QUERIFY('users_assign/{id}'.arg(item), { groupid: groupid }), resume);
+						exports.tapi(QUERIFY('Users|assign', { id: item.id, groupid: groupid }), resume);
 					}, next);
 				}, function() {
 					EXEC('-notify/success', '@(Done.)');

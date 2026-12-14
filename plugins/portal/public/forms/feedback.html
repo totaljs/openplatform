@@ -1,4 +1,4 @@
-<ui-component name="miniform" path="common.form" config="if:~PATH~;title:@(Feedback);icon:ti ti-bug;autofocus:true;submit:?/submit;width:440;scrollbar:1;scrollbarshadow:1" class="hidden" plugin="~PATH~">
+<ui-component name="miniform" path="*form" config="if:CLASS;title:@(Feedback);icon:ti ti-bug;autofocus:true;submit:?/submit;width:440;scrollbar:1;scrollbarshadow:1" class="hidden CLASS" plugin="CLASS">
 
 	<div class="padding">
 
@@ -39,7 +39,7 @@
 			var form = CLONE(exports.form);
 			form.appid = form.app ? form.app.id : null;
 			delete form.app;
-			exports.tapi('feedback ERROR', form, function() {
+			exports.tapi('Account|feedback ERROR', form, function() {
 				EXEC('-sounds/play', 'success');
 				EXEC('-message/success', '@(Thank you for reaching out and providing us with valuable feedback.)');
 				hide();

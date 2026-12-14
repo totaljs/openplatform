@@ -60,12 +60,12 @@
 				filter = {};
 			filter.sort = sort;
 			filter.page = page;
-			exports.tapi(QUERIFY('feedback', filter) + ' ERROR @showloading', 'list @hideloading');
+			exports.tapi(QUERIFY('Feedback|list', filter) + ' ERROR @showloading', 'list @hideloading');
 			loaded = true;
 		};
 
 		exports.detail = function(row) {
-			exports.tapi('feedback_read/' + ATTRD(row) + ' ERROR @showloading', function(response) {
+			exports.tapi('Feedback|read ERROR @showloading', {id: ATTRD(row) }, function(response) {
 				SET('formfeedback @reset @hideloading', response);
 				SET('common.form', 'formfeedback');
 			});
@@ -76,7 +76,7 @@
 			if (model.checked.length) {
 				EXEC('-approve/show', '@(Are you sure you want to remove selected feedback?)', '@(Remove)', function() {
 					model.checked.wait(function(item, next) {
-						exports.tapi('feedback_remove/{id}'.arg(item), next);
+						exports.tapi('Feedback|remove', {id: item.id }, next);
 					}, function() {
 						EXEC('-notify/success', '@(Done.)');
 						exports.refresh();

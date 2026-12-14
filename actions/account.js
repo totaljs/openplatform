@@ -1,15 +1,17 @@
-NEWACTION('Account/session', {
+NEWACTION('Account|session', {
 	name: 'Read session data',
+	route: '+API ?',
 	action: async function($) {
 		$.callback($.user);
 	}
 });
 
-NEWACTION('Account/read', {
+NEWACTION('Account|read', {
 	name: 'Read account data',
+	route: '+API ?',
 	action: async function($) {
 
-		var profile = await DATA.read('op.tbl_user').fields('id,email,name,gender,dtbirth,photo,language,color,interface,unread,darkmode,logged,sounds,notifications,sa,dtlogged,isdisabled,isinactive,isremoved,isconfirmed').id($.user.id).promise($);
+		let profile = await DATA.read('op.tbl_user').fields('id,email,name,gender,dtbirth,photo,language,color,interface,unread,darkmode,logged,sounds,notifications,sa,dtlogged,isdisabled,isinactive,is2fa,isremoved,isconfirmed').id($.user.id).promise($);
 
 		if (!profile || profile.isdisabled || profile.isinactive || profile.isremoved || !profile.isconfirmed) {
 			MAIN.auth.logout($, () => $.invalid(401));
@@ -21,6 +23,7 @@ NEWACTION('Account/read', {
 		profile.isremoved = undefined;
 		profile.isconfirmed = undefined;
 		profile.isreset = $.user.isreset;
+		profile.ismail = CONF.ismail;
 
 		if (CONF.welcome) {
 			profile.welcome = true;
@@ -37,13 +40,42 @@ NEWACTION('Account/read', {
 	}
 });
 
-NEWACTION('Account/update', {
+NEWACTION('Account|update', {
 	name: 'Update account',
-	input: 'photo:String, *name:String, *email:Email, language:Lower, notifications:Boolean, sounds:Boolean, interface:String, color:Color, darkmode:Number',
-	publish: '+id',
+	input: 'photo:String, *name:String, *email:Email, language:Lower, notifications:Boolean, sounds:Boolean, is2fa:Boolean, interface:String, color:Color, darkmode:Number, password:String',
+	publish: 'id, photo:String, name:String, email:Email, language:Lower, notifications:Boolean, sounds:Boolean, is2fa:Boolean, interface:String, color:Color, darkmode:Number',
+	route: '+API ?',
 	action: async function($, model) {
 
 		await DATA.check('op.tbl_user').where('email', model.email).where('id', '<>', $.user.id).where('isremoved=FALSE').error('@(E-mail address is already used)', true).promise($);
+
+		let user = await DATA.read('op.tbl_user').fields('email,is2fa').id($.user.id).error('@(Account not found)').promise($);
+		let password = model.password;
+
+		delete model.password;
+
+		// Changing email or disabling 2FA requires the current password
+		if (model.email !== user.email || (user.is2fa && !model.is2fa)) {
+
+			if (!password) {
+				$.invalid('@(You must enter your current password)');
+				return;
+			}
+
+			if (BLOCKED('account_' + $.user.id, 5, '10 minutes')) {
+				$.invalid('@(Too many attempts, try again later)');
+				return;
+			}
+
+			await DATA.read('op.tbl_user').fields('id').id($.user.id).where('password', password.sha256(CONF.salt)).error('@(Invalid current password)').promise($);
+			BLOCKED('account_' + $.user.id, -1);
+		}
+
+		if (model.is2fa && !user.is2fa && !CONF.ismail) {
+			$.invalid('@(Two-factor authentication needs a configured mail server)');
+			return;
+		}
+
 		model.dtupdated = NOW;
 		await DATA.modify('op.tbl_user', model).id($.user.id).promise($);
 
@@ -55,17 +87,18 @@ NEWACTION('Account/update', {
 	}
 });
 
-NEWACTION('Account/apps', {
+NEWACTION('Account|apps', {
 	name: 'List of apps',
+	route: '+API ?',
 	action: function($) {
 		FUNC.permissions($.user.id, async function(data) {
 			if (data && data.apps.length) {
 
-				var apps = await DATA.find('op.tbl_app').fields('id,name,icon,color,isnewtab,isbookmark,isexternal,isscrollbar,sortindex').in('id', data.apps).where('isremoved=FALSE AND isdisabled=FALSE').promise($);
-				var userapps = await DATA.find('op.tbl_user_app').where('userid', $.user.id).in('appid', data.apps).query('appid IN (SELECT x.id FROM op.tbl_app x WHERE x.isremoved=FALSE AND x.isdisabled=FALSE)').promise($);
+				let apps = await DATA.find('op.tbl_app').fields('id,name,icon,color,isnewtab,isbookmark,isexternal,isscrollbar,sortindex').in('id', data.apps).where('isremoved=FALSE AND isdisabled=FALSE').promise($);
+				let userapps = await DATA.find('op.tbl_user_app').where('userid', $.user.id).in('appid', data.apps).query('appid IN (SELECT x.id FROM op.tbl_app x WHERE x.isremoved=FALSE AND x.isdisabled=FALSE)').promise($);
 
-				for (var app of userapps) {
-					var origin = apps.findItem('id', app.appid);
+				for (let app of userapps) {
+					let origin = apps.findItem('id', app.appid);
 					origin.isfavorite = app.isfavorite;
 					origin.notifications = app.notifications;
 					origin.muted = app.muted;
@@ -81,25 +114,26 @@ NEWACTION('Account/apps', {
 	}
 });
 
-NEWACTION('Account/reorder', {
+NEWACTION('Account|reorder', {
 	name: 'Reorder apps',
 	input: '*id:[UID]',
+	route: '+API ?',
 	action: function($, model) {
 
 		FUNC.permissions($.user.id, async function(data) {
 
-			var builder = [];
-			var userapps = await DATA.find('op.tbl_user_app').fields('id,appid,sortindex').where('userid', $.user.id).in('appid', data.apps).promise($);
+			let builder = [];
+			let userapps = await DATA.find('op.tbl_user_app').fields('id,appid,sortindex').where('userid', $.user.id).in('appid', data.apps).promise($);
 
-			for (var i = 0; i < model.id.length; i++) {
+			for (let i = 0; i < model.id.length; i++) {
 
-				var id = model.id[i];
+				let id = model.id[i];
 
 				// Check the app existence
 				if (!data.apps.includes(id))
 					continue;
 
-				var ua = userapps.findItem('appid', id);
+				let ua = userapps.findItem('appid', id);
 
 				if (ua) {
 					// modify
@@ -120,28 +154,28 @@ NEWACTION('Account/reorder', {
 	}
 });
 
-NEWACTION('Account/run', {
+NEWACTION('Account|run', {
 	name: 'Run app',
-	params: '*appid:UID',
+	input: '*id:UID',
 	publish: 'id,sessionid,appid,userid,name,color,icon,user,device,ip,dtcreated:Date,dtexpire:Date',
-	action: function($) {
+	route: '+API ?',
+	action: function($, model) {
+
 		FUNC.permissions($.user.id, async function(data) {
 
-			var params = $.params;
-
-			if (!data.apps.includes(params.appid)) {
+			if (!data.apps.includes(model.id)) {
 				$.invalid('@(App not found)');
 				return;
 			}
 
-			var app = await DATA.read('op.tbl_app').fields('id,url,icon,color,name,reqtoken,restoken,isdisabled,isbookmark,isexternal').id(params.appid).error('@(App not found)').where('isremoved=FALSE').promise($);
+			let app = await DATA.read('op.tbl_app').fields('id,url,icon,color,name,reqtoken,restoken,isdisabled,isbookmark,isexternal').id(model.id).error('@(App not found)').where('isremoved=FALSE').promise($);
 
 			if (app.isdisabled) {
 				$.invalid('@(App has been temporary disabled)');
 				return;
 			}
 
-			var session = {};
+			let session = {};
 			session.id = Date.now().toString(36) + GUID(10);
 			session.sessionid = $.sessionid || $.user.sessionid;
 			session.userid = $.user.id;
@@ -190,20 +224,20 @@ NEWACTION('Account/run', {
 	}
 });
 
-NEWACTION('Account/token', {
+NEWACTION('Account|token', {
 	name: 'Login by token',
 	query: '*token:String',
 	action: async function($) {
 
-		var token = $.query.token;
-		var arr = token.split('X');
+		let token = $.query.token;
+		let arr = token.split('X');
 
 		if (FUNC.checksum(arr[0]) !== token) {
 			$.invalid('@(Invalid token)');
 			return;
 		}
 
-		var profile = await DATA.read('op.tbl_user').fields('id,language,name,isdisabled,isinactive,isconfirmed,isreset').where('token', token).where('isremoved=FALSE').error('@(Account not found)').promise($);
+		var profile = await DATA.read('op.tbl_user').fields('id,language,name,isdisabled,isinactive,isconfirmed,isreset,dttoken').where('token', token).where('isremoved=FALSE').error('@(Account not found)').promise($);
 
 		$.language = profile.language;
 
@@ -217,6 +251,11 @@ NEWACTION('Account/token', {
 			return;
 		}
 
+		if (!profile.dttoken || profile.dttoken < NOW) {
+			$.invalid('@(The link has expired, request a new one via Reset password)');
+			return;
+		}
+
 		if (!profile.isconfirmed)
 			await DATA.modify('op.tbl_user', { isconfirmed: true }).id(profile.id).promise($);
 
@@ -224,17 +263,19 @@ NEWACTION('Account/token', {
 	}
 });
 
-NEWACTION('Account/logout', {
+NEWACTION('Account|logout', {
 	name: 'Sign out',
 	publish: 'id,name,sessionid',
+	route: '+API ?',
 	action: function($) {
 		$.publish($.user);
 		MAIN.auth.logout($, () => $.redirect('/'));
 	}
 });
 
-NEWACTION('Account/notifications', {
+NEWACTION('Account|notifications', {
 	name: 'Read all notifications',
+	route: '+API ?',
 	action: function($) {
 		var userid = $.user.id;
 
@@ -249,8 +290,9 @@ NEWACTION('Account/notifications', {
 	}
 });
 
-NEWACTION('Account/notifications_clear', {
+NEWACTION('Account|notifications|clear', {
 	name: 'Clear all notifications',
+	route: '+API ?',
 	action: function($) {
 		DATA.query('DELETE FROM op.tbl_notification WHERE userid=' + PG_ESCAPE($.user.id));
 		MAIN.auth.update($.user.id, user => user.unread = 0);
@@ -258,8 +300,9 @@ NEWACTION('Account/notifications_clear', {
 	}
 });
 
-NEWACTION('Account/sessions', {
+NEWACTION('Account|sessions', {
 	name: 'Read user open sessions',
+	route: '+API ?',
 	action: async function($) {
 		var items = await DATA.find('op.tbl_session').where('userid', $.user.id).sort('dtcreated', true).promise($);
 		for (var item of items)
@@ -268,20 +311,21 @@ NEWACTION('Account/sessions', {
 	}
 });
 
-NEWACTION('Account/sessions_remove', {
+NEWACTION('Account|sessions|remove', {
 	name: 'Remove session',
-	params: '*id:String',
-	action: function($) {
-		var params = $.params;
-		DATA.remove('op.tbl_session').id(params.id).where('userid', $.user.id).error('@(Session not found)').callback($.done());
+	input: '*id',
+	route: '+API ?',
+	action: function($, model) {
+		DATA.remove('op.tbl_session').id(model.id).where('userid', $.user.id).error('@(Session not found)').callback($.done());
 		MAIN.auth.refresh($.user.id);
 	}
 });
 
-NEWACTION('Account/password', {
+NEWACTION('Account|password', {
 	name: 'Change password',
 	input: 'oldpassword:String, *password:String',
 	publish: 'id,name,email',
+	route: '+API ?',
 	action: async function($, model) {
 
 		var user = $.user;
@@ -294,17 +338,18 @@ NEWACTION('Account/password', {
 		if (!user.isreset)
 			await DATA.read('op.tbl_user').fields('id').id(user.id).where('password', model.oldpassword.sha256(CONF.salt)).error('@(Invalid old password)').promise($);
 
-		await DATA.modify('op.tbl_user', { dtpassword: NOW, password: model.password.sha256(CONF.salt) }).id(user.id).promise($);
+		await DATA.modify('op.tbl_user', { dtpassword: NOW, password: model.password.sha256(CONF.salt), token: null, dttoken: null }).id(user.id).promise($);
 
 		$.publish($.user);
 		$.success();
 	}
 });
 
-NEWACTION('Account/feedback', {
+NEWACTION('Account|feedback', {
 	name: 'Create a feedback',
 	input: 'appid:UID, rating:Number, *body:String',
 	publish: '+ip,userid,appid,app,email,account,ua,dtcreated:Date',
+	route: '+API ?',
 	action: async function($, model) {
 
 		model.id = UID();
@@ -313,8 +358,8 @@ NEWACTION('Account/feedback', {
 		model.ua = $.ua;
 		model.ip = $.ip;
 
-		var user = await DATA.read('op.tbl_user').fields('name,email,reference').id($.user.id).promise($);
-		var app = model.appid ? await DATA.read('op.tbl_app').fields('name').id(model.appid).promise($) : null;
+		let user = await DATA.read('op.tbl_user').fields('name,email,reference').id($.user.id).promise($);
+		let app = model.appid ? await DATA.read('op.tbl_app').fields('name').id(model.appid).promise($) : null;
 
 		model.email = user.email;
 		model.account = user.name;
@@ -322,10 +367,10 @@ NEWACTION('Account/feedback', {
 
 		await DATA.insert('op.tbl_feedback', model).promise($);
 
-		var admin = await DATA.find('op.tbl_user').fields('email,language').where('sa=TRUE AND isremoved=FALSE AND isconfirmed=TRUE AND isinactive=FALSE AND isdisabled=FALSE').promise($);
+		let admin = await DATA.find('op.tbl_user').fields('email,language').where('sa=TRUE AND isremoved=FALSE AND isconfirmed=TRUE AND isinactive=FALSE AND isdisabled=FALSE').promise($);
 
 		if (CONF.ismail) {
-			for (var m of admin)
+			for (let m of admin)
 				MAIL(m.email, '@(Feedback)', 'mail/feedback', model, NOOP, m.language || CONF.language || '').reply(user.email);
 		}
 

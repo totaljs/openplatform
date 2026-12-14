@@ -3,10 +3,10 @@
 </header>
 
 <ui-plugin>
-	<ui-component name="viewbox" path="common.page" config="parent:window;margin:50;scrollbarshadow:1">
+	<ui-component name="viewbox" path="*page" config="parent:window;margin:50;scrollbarshadow:1">
 
 		<br />
-		<div style="margin:0 auto;max-width:740px;text-align:left;padding:var(--gap)">
+		<div style="margin:0 auto;max-width:720px;text-align:left;padding:var(--gap)">
 			<div class="panel">
 				<div class="bg-smoke" style="padding:var(--gap);border-radius:var(--radius) var(--radius) 0 0">
 					<div style="margin:10px auto 0;width:150px">
@@ -134,8 +134,8 @@
 	PLUGIN(function(exports) {
 
 		exports.reload = function() {
-			exports.tapi('settings ERROR', function(response) {
-				exports.set(response);
+			exports.tapi('Settings|read ERROR', function(response) {
+				exports.set('?', response);
 				if (response.mail_smtp)
 					exports.test();
 			});
@@ -143,7 +143,8 @@
 
 		exports.submit = function() {
 			var form = exports.form;
-			exports.tapi('settings_save ERROR', form, function() {
+			exports.tapi('Settings|save ERROR', form, function() {
+				common.ismail = !!(form.mail_smtp && form.mail_from);
 				EXEC('-notify/success', '@(Settings have been saved successfully).');
 			});
 		};
@@ -175,7 +176,7 @@
 		exports.test = function() {
 			var model = exports.model;
 			if (model.mail_smtp)
-				exports.tapi('settings_test @showloading', model, 'mail_check @hideloading');
+				exports.tapi('Settings|test @showloading', model, 'mail_check @hideloading');
 			else
 				exports.nul('mail_check');
 		};

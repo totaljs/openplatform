@@ -1,20 +1,16 @@
 exports.install = function() {
 
-	ROUTE('+GET    /logout/                           --> Account/logout');
-	ROUTE('-GET    /auth/                             --> Account/token');
+	ROUTE('+GET    /logout/                           --> Account|logout');
+	ROUTE('-GET    /auth/                             --> Account|token');
 
-	ROUTE('+API    /api/    -session                  --> Account/session');
-	ROUTE('+API    /api/    -account                  --> Account/read');
-	ROUTE('+API    /api/    +account_update           --> Account/update');
-	ROUTE('+API    /api/    -run/{appid}              --> Account/run');
-	ROUTE('+API    /api/    -apps                     --> Account/apps');
-	ROUTE('+API    /api/    +reorder                  --> Account/reorder');
-	ROUTE('+API    /api/    -notifications            --> Account/notifications');
-	ROUTE('+API    /api/    -notifications_clear      --> Account/notifications_clear');
-	ROUTE('+API    /api/    -sessions                 --> Account/sessions');
-	ROUTE('+API    /api/    -sessions_remove/{id}     --> Account/sessions_remove');
-	ROUTE('+API    /api/    +password                 --> Account/password');
-	ROUTE('+API    /api/    +feedback                 --> Account/feedback');
+	// Backward compatibility
+	ROUTE('+API    /api/    -session                  --> Account|session');
+	ROUTE('+API    /api/    +account_update           --> Account|update');
+	ROUTE('+API    /api/    -run/{id}', $ => ACTION('Account|run', $.params, $).autorespond());
+	ROUTE('+API    /api/    -sessions                 --> Account|sessions');
+	ROUTE('+API    /api/    -sessions_remove/{id}', $ => ACTION('Account|sessions|remove', $.params, $).autorespond());
+	ROUTE('+API    /api/    +password                 --> Account|password');
+	ROUTE('+API    /api/    +feedback                 --> Account|feedback');
 
 	ROUTE('GET     /users/', users);
 

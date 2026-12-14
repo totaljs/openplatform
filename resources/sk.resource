@@ -271,3 +271,27 @@ T1maqqy3     : Január,Február,Marec,Apríl,Máj,Jún,Júl,August,September,Okt
 Thuap0r      : Referencia
 T19ewry0     : Jazyk
 T1h2tt0h     : Predvolený
+T12khhw1     : Je potrebné zadať aktuálne heslo
+T1dwtg0o     : Príliš veľa pokusov, ďalší pokus bude možný neskôr
+T5mcvij      : Neplatné aktuálne heslo
+Trtm7gk      : Dvojfaktorové overenie vyžaduje nastavený e-mailový server
+T1r9dfdw     : Platnosť odkazu vypršala, nový je možné získať cez Resetovať heslo
+Tcdn6f7      : Overovací kód nie je možné odoslať, pretože e-mailový server nie je nastavený. Je potrebné kontaktovať administrátora.
+T1detyxs     : Neplatný overovací kód.
+T3q47i3      : Platnosť overovacieho kódu vypršala.
+Tdte2m8      : Overovací kód
+T123q07      : Overovací kód sa nepodarilo odoslať, ďalší pokus bude možný neskôr
+Tupeedf      : Overovací kód bol odoslaný na e-mailovú adresu. Kód je potrebné zadať do poľa nižšie.
+T12p5036     : Overovací kód
+T1h8u4zo     : Poslať nový kód
+Tfdpcnr      : Použiť iný účet
+Tvd6ci5      : Nový overovací kód bol odoslaný na e-mailovú adresu.
+Teouru3      : Zapnúť dvojfaktorové overenie
+T2nvg3r      : Zadať aktuálne heslo
+Ttrq7wi      : Aktuálne heslo
+T1uhrvdd     : Heslo je potrebné na zmenu e-mailovej adresy alebo vypnutie dvojfaktorového overenia.
+T1cffni1     : E-mailový server je potrebný, pretože niektoré účty používajú dvojfaktorové overenie
+Ty9z5oo      : Dvojfaktorové overenie
+T1ehwh0f     : Prihlásenie je možné dokončiť overovacím kódom nižšie.
+Te1zg8v      : Ak nešlo o vlastný pokus o prihlásenie, tento e-mail je možné ignorovať.
+T12st        : 2FA

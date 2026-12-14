@@ -162,14 +162,17 @@ async function notify($) {
 
 	$.body = tmp.response;
 
-	if (MAIN.cache[reqtoken]) {
-		$.status = 200;
-		id = makenotification($, MAIN.cache[reqtoken]);
+	// Internal in-memory cache
+	var cachekey = 'notify|' + reqtoken + '|' + restoken;
+
+	if (MAIN.cache[cachekey]) {
+		$.response.status = 200;
+		id = await makenotification($, MAIN.cache[cachekey]);
 		$.success(id);
 		return;
 	}
 
-	var reqtokenerr = 'err' + reqtoken;
+	var reqtokenerr = 'err' + cachekey;
 
 	if (MAIN.cache[reqtokenerr]) {
 		$.invalid(MAIN.cache[reqtokenerr]);
@@ -225,10 +228,10 @@ async function notify($) {
 	userapp.icon = app.icon;
 	userapp.color = app.color;
 
-	$.status = 200;
+	$.response.status = 200;
 	userapp.notifytoken = undefined;
-	MAIN.cache[reqtoken] = userapp;
-	id = makenotification($, userapp);
+	MAIN.cache[cachekey] = userapp;
+	id = await makenotification($, userapp);
 
 	if (id)
 		$.success(id);

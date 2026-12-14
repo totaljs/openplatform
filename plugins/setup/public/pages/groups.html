@@ -34,11 +34,11 @@
 		};
 
 		exports.refresh = function(el) {
-			exports.tapi('groups ERROR @showloading', 'list @hideloading');
+			exports.tapi('Groups|list ERROR @showloading', 'list @hideloading');
 		};
 
 		exports.permissions = function(callback) {
-			exports.tapi('groups_apps ERROR', function(response) {
+			exports.tapi('Groups|apps ERROR', function(response) {
 
 				var permissions = [];
 				for (var m of response) {
@@ -62,7 +62,7 @@
 
 		exports.detail = function(row) {
 			exports.permissions(function() {
-				exports.tapi('groups_read/' + ATTRD(row) + ' ERROR @showloading', function(response) {
+				exports.tapi('Groups|read ERROR @showloading', {id: ATTRD(row) }, function(response) {
 					SET('formgroup @reset @hideloading', response);
 					SET('common.form', 'formgroup');
 				});
@@ -74,7 +74,7 @@
 			if (model.checked.length) {
 				EXEC('-approve/show', '@(Are you sure you want to remove selected groups?)', '@(Remove)', function() {
 					model.checked.wait(function(item, next) {
-						exports.tapi('groups_remove/{id}'.arg(item), next);
+						exports.tapi('Groups|remove', {id: item.id }, next);
 					}, function() {
 						EXEC('-notify/success', '@(Done.)');
 						exports.refresh();

@@ -18,12 +18,12 @@
 	.~PATH~ .checked .checkboxes { display: block; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 10px; }
 </style>
 
-<ui-component name="box" path="common.form" config="if:~PATH~;icon:folder;autofocus:true;reload:?/reload;scrollbar:1;submit:?/submit;width:700;scrollbarshadow:1" class="hidden ~PATH~" plugin="~PATH~">
+<ui-component name="box" path="*form" config="if:CLASS;icon:folder;autofocus:true;reload:?/reload;scrollbar:1;submit:?/submit;width:700;scrollbarshadow:1" class="hidden CLASS" plugin="CLASS">
 
 	<div class="padding">
 
 		<div class="m">
-			<ui-component name="input" path="?.name" config="innerlabel:1;required:1;placeholder:@(Enter a group name)">@(Name)</ui-component>
+			<ui-component name="input" path="?.name" config="required:1;placeholder:@(Enter a group name)">@(Name)</ui-component>
 		</div>
 
 		<div class="grid-3">
@@ -50,7 +50,7 @@
 		<div class="panel">
 			<label><i class="ti ti-rocket"></i>@(Allowed apps)</label>
 			<div style="padding:var(--gap)" class="bg-smoke">
-				<ui-bind path="?.permissions" config="macro:showcheckboxes">
+				<ui-component name="showcheckboxes" path="?.permissions" class="block">
 					<ui-component name="selection" path="?.permissions" config="datasource:%permissions;click:.item;selector:.item;dblclickselectall:false">
 						<ui-bind path="%apps" config="template">
 							{{ foreach m in value }}
@@ -72,7 +72,7 @@
 							{{ end }}
 						</ui-bind>
 					</ui-component>
-				</ui-bind>
+				</ui-component>
 			</div>
 		</div>
 
@@ -87,10 +87,10 @@
 
 <script>
 
-	MACRO('showcheckboxes', function(self, element) {
+	COMPONENT('showcheckboxes', function(self) {
 
 		var rebind = function() {
-			var elements = element.find('.appid');
+			var elements = self.element.find('.appid');
 			for (var i = 0; i < elements.length; i++) {
 				var el = $(elements[i]);
 				var is = el.hclass('selected');
@@ -114,7 +114,7 @@
 
 		exports.submit = function(hide) {
 			var model = exports.form;
-			exports.tapi((model.id ? ('groups_update/' + model.id) : 'groups_create') + ' @showloading', model, ERROR(function() {
+			exports.tapi((model.id ? ('Groups|update') : 'Groups|create') + ' @showloading', model, ERROR(function() {
 				hide();
 				exports.caller && exports.caller.exec('refresh');
 			}));

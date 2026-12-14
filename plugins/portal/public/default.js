@@ -15,7 +15,7 @@ COMPONENT('iframe', 'parent:auto;margin:23;gap:0;lrefresh:Refresh;ldetach:Detach
 		var width = parent.width();
 		var height = parent.height() - config.margin;
 
-		self.html(('<div class="content ui-iframe-item"><div class="ui-iframe-header"><span class="close exec" data-exec="common/close" title="{lclose}"><i class="ti ti-times"></i></span><span class="refresh" title="{lrefresh}"><i class="ti ti-sync"></i></span><span class="detach" title="{ldetach}"><i class="ti ti-window"></i></span><span class="minimalize" title="{lminimalize}"><i class="ti ti-underscore"></i></span><span class="feedback" title="{lfeedback}"><i class="ti ti-bug feedback"></i></span><div><i class="{0}"></i>{1}</div></div><ifr' + 'ame src="{2}" frameborder="0" scrolling="{5}" style="width:{3}px;height:{4}px"></ifr' + 'ame></div>').format(icon, name, url, width, height, scrollbar).arg(config));
+		self.html(('<div class="content ui-iframe-item"><div class="ui-iframe-header"><span class="close exec" data-exec="common/close" title="{lclose}"><i class="ti ti-times"></i></span><span class="refresh" title="{lrefresh}"><i class="ti ti-sync"></i></span><span class="detach" title="{ldetach}"><i class="ti ti-window"></i></span><span class="minimalize" title="{lminimalize}"><i class="ti ti-underscore"></i></span><div><i class="{0}"></i>{1}</div></div><ifr' + 'ame src="{2}" frameborder="0" scrolling="{5}" style="width:{3}px;height:{4}px"></ifr' + 'ame></div>').format(icon, name, url, width, height, scrollbar).args(config));
 
 		iframe = self.find('iframe');
 
@@ -90,6 +90,7 @@ COMPONENT('content', 'marginleft:15;marginright:15;margintop:15;marginbottom:70;
 	};
 
 });
+
 
 // Modified
 COMPONENT('parts', 'parent:auto;margin:0', function(self, config, cls) {

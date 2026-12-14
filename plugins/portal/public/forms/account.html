@@ -1,4 +1,4 @@
-<ui-component name="miniform" path="common.form" config="if:~PATH~;title:@(My account);icon:ti ti-account;autofocus:true;submit:?/submit;width:500;scrollbar:1;scrollbarshadow:1" class="hidden" plugin="~PATH~">
+<ui-component name="miniform" path="*form" config="if:CLASS;title:@(My account);icon:ti ti-account;autofocus:true;submit:?/submit;width:500;scrollbar:1;scrollbarshadow:1" class="hidden CLASS" plugin="CLASS">
 
 	<div class="padding bg-smoke">
 		<div class="row">
@@ -10,7 +10,7 @@
 		</div>
 	</div>
 
-	<div class="padding npb">
+	<div class="padding">
 
 		<div class="row">
 			<div class="col-md-6 m">
@@ -21,13 +21,17 @@
 			</div>
 		</div>
 
+		<ui-bind path="?" config="show:value && (value.ismail || value.is2fa)" class="hidden">
+			<ui-component name="input" path="?.is2fa" config="type:checkbox" class="b">@(Enable two-factor authentication)</ui-component>
+		</ui-bind>
 		<ui-component name="input" path="?.notifications" config="type:checkbox">@(Enable notifications)</ui-component>
 		<ui-component name="input" path="?.sounds" config="type:checkbox">@(Enable sounds)</ui-component>
 
-		<hr />
-
-		<ui-component name="colorselector" path="?.color" class="m"></ui-component>
-
+		<ui-bind path="?" config="show:value && value.origin && (value.email !== value.origin.email || (value.origin.is2fa && !value.is2fa))" class="hidden">
+			<hr />
+			<ui-component name="input" path="?.password" config="type:password;required:1;placeholder:@(Enter your current password)" default="''">@(Current password)</ui-component>
+			<div class="help">@(The password is required to change the email address or to disable two-factor authentication.)</div>
+		</ui-bind>
 	</div>
 
 	<nav>
@@ -44,7 +48,9 @@
 	PLUGIN(function(exports) {
 		exports.submit = function(hide) {
 			var form = exports.form;
-			exports.tapi('account_update ERROR @showloading', form, function() {
+			exports.tapi('Account|update ERROR @showloading', form, function() {
+				delete form.password;
+				delete form.origin;
 				COPY(form, user);
 				user.color = form.color;
 				EXE('-notify/success', '@(Account has been changed successfully)');
