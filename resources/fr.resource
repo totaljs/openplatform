@@ -319,3 +319,8 @@ T1g5zs       : Aucune
 Tz585pv      : Aucune application trouvée
 Tf8ho1l      : L’application n’a pas d’autorisations
 Tu1lrej      : # sur # applications
+T1mqppvp     : Cherche une icône
+T19k1zin     : Aucune icône ne porte ce nom.
+T10ylh5b     : N'importe quelle couleur
+T19579       : Copier
+T12tic5v     : Couleurs utilisées

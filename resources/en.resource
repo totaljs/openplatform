@@ -319,3 +319,8 @@ T1g5zs       : None
 Tz585pv      : No apps found
 Tf8ho1l      : The app has no permissions
 Tu1lrej      : # of # apps
+T1mqppvp     : Find an icon
+T19k1zin     : No icon has this name.
+T10ylh5b     : Any color
+T19579       : Copy
+T12tic5v     : Used colors

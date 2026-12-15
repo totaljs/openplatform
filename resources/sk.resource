@@ -319,3 +319,8 @@ T1g5zs       : Žiadne
 Tz585pv      : Nenašli sa žiadne aplikácie
 Tf8ho1l      : Aplikácia nemá žiadne oprávnenia
 Tu1lrej      : # z # aplikácií
+T1mqppvp     : Nájdi ikonu
+T19k1zin     : Žiadna ikona nemá tento názov.
+T10ylh5b     : Ľubovoľná farba
+T19579       : Kopírovať
+T12tic5v     : Použité farby
