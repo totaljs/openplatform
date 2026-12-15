@@ -1,5 +1,6 @@
-NEWACTION('Dashboard/stats', {
+NEWACTION('Dashboard|stats', {
 	name: 'Stats',
+	route: '+API /setup/',
 	action: async function($) {
 
 		var data = {};

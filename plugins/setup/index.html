@@ -9,9 +9,8 @@
 	<meta name="format-detection" content="telephone=no" />
 	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover" />
 	<meta name="robots" content="all,follow" />
-	<link rel="stylesheet" href="@{'%cdn'}/spa.min@19.css" />
-	<script src="@{'%cdn'}/spa.min@19.js"></script>
-	<script src="@{'%cdn'}/uibuilder.min@1.js"></script>
+	<link rel="stylesheet" href="@{'%cdn'}/spa.min@20.css" />
+	<script src="@{'%cdn'}/spa.min@20.js"></script>
 	<script src="@{REPO.uisetup}"></script>
 	@{import('meta', 'head', '/_setup/default.css', 'favicon.ico')}
 </head>
@@ -45,7 +44,7 @@
 					<div class="nav">
 						<nav style="padding-bottom:0">
 							<a href="/" class="jR"><i class="ti ti-dashboard"></i>@(Dashboard)</a>
-							<a href="/feedback/" class="jR"><i class="ti ti-bug"></i>@(Feedback)</a>
+							<!-- <a href="/feedback/" class="jR"><i class="ti ti-bug"></i>@(Feedback)</a> -->
 							<hr />
 							<a href="/users/" class="jR"><i class="ti ti-users"></i>@(Users)</a>
 							<a href="/apps/" class="jR"><i class="ti ti-rocket"></i>@(Apps)</a>
@@ -70,13 +69,13 @@
 		</section>
 
 		<main>
-			<ui-component name="page" path="common.page" config="if:pagedashboard;url:/_setup/pages/dashboard.html;reload:?/reload" class="invisible hidden"></ui-component>
-			<ui-component name="page" path="common.page" config="if:pagefeedback;url:/_setup/pages/feedback.html;reload:?/reload" class="invisible hidden"></ui-component>
-			<ui-component name="page" path="common.page" config="if:pageusers;url:/_setup/pages/users.html;reload:?/reload" class="invisible hidden"></ui-component>
-			<ui-component name="page" path="common.page" config="if:pagegroups;url:/_setup/pages/groups.html;reload:?/reload" class="invisible hidden"></ui-component>
-			<ui-component name="page" path="common.page" config="if:pageapps;url:/_setup/pages/apps.html;reload:?/reload" class="invisible hidden"></ui-component>
-			<ui-component name="page" path="common.page" config="if:pagelogs;url:/_setup/pages/logs.html;reload:?/reload" class="invisible hidden"></ui-component>
-			<ui-component name="page" path="common.page" config="if:pagesettings;url:/_setup/pages/settings.html;reload:?/reload" class="invisible hidden"></ui-component>
+			<ui-component name="page" path="*page" config="if:pagedashboard;url:/_setup/pages/dashboard.html;reload:?/reload" class="invisible hidden"></ui-component>
+			<ui-component name="page" path="*page" config="if:pagefeedback;url:/_setup/pages/feedback.html;reload:?/reload" class="invisible hidden"></ui-component>
+			<ui-component name="page" path="*page" config="if:pageusers;url:/_setup/pages/users.html;reload:?/reload" class="invisible hidden"></ui-component>
+			<ui-component name="page" path="*page" config="if:pagegroups;url:/_setup/pages/groups.html;reload:?/reload" class="invisible hidden"></ui-component>
+			<ui-component name="page" path="*page" config="if:pageapps;url:/_setup/pages/apps.html;reload:?/reload" class="invisible hidden"></ui-component>
+			<ui-component name="page" path="*page" config="if:pagelogs;url:/_setup/pages/logs.html;reload:?/reload" class="invisible hidden"></ui-component>
+			<ui-component name="page" path="*page" config="if:pagesettings;url:/_setup/pages/settings.html;reload:?/reload" class="invisible hidden"></ui-component>
 
 			<ui-bind path="common.plugins" config="template">
 				<script type="text/html">
@@ -107,6 +106,7 @@
 		var common = {};
 
 		common.plugins = PARSE('#pluginsdata');
+		common.ismail = @{CONF.ismail ? 'true' : 'false'};
 
 		DEF.api = '/setup/';
 		DEF.ajaxerrors = true;
@@ -139,42 +139,58 @@
 		});
 
 		ROUTE('/', function() {
-			SET('common.page', 'pagedashboard');
+			SET('*page', 'pagedashboard');
 		});
 
 		ROUTE('/feedback/', function() {
-			SET('common.page', 'pagefeedback');
+			SET('*page', 'pagefeedback');
 		});
 
 		ROUTE('/users/', function() {
-			SET('common.page', 'pageusers');
+			SET('*page', 'pageusers');
 		});
 
 		ROUTE('/groups/', function() {
-			SET('common.page', 'pagegroups');
+			SET('*page', 'pagegroups');
 		});
 
 		ROUTE('/apps/', function() {
-			SET('common.page', 'pageapps');
+			SET('*page', 'pageapps');
 		});
 
 		ROUTE('/logs/', function() {
-			SET('common.page', 'pagelogs');
+			SET('*page', 'pagelogs');
 		});
 
 		ROUTE('/settings/', function() {
-			SET('common.page', 'pagesettings');
+			SET('*page', 'pagesettings');
 		});
 
 		ON('location', function() {
 			if (common.menu)
-				TOGGLE('common.menu');
+				TOGGLE('*menu');
+		});
+
+		ON('@flag saved', function() {
+			SETTER('notify/success', '@(Saved.)');
+		});
+
+		ON('@flag done', function() {
+			SETTER('notify/info', '@(Done.)');
+		});
+
+		ON('@flag copied', function() {
+			SETTER('notify/success', '@(Copied.)');
+		});
+
+		ON('@flag removed', function() {
+			SETTER('notify/success', '@(Removed.)');
 		});
 
 		Thelpers.time=function(value){if(!value)return value;var diff=Date.now()-(value instanceof Date?value:value.parseDate()).getTime();var minutes=((diff/1000)/60)>>0;if(minutes<60){if(minutes<3)return'@(now)';return Thelpers.pluralize(minutes,'@(# minutes ago,# minute ago,# minutes ago,# minutes ago)')}var hours=(minutes/60)>>0;if(hours<24)return Thelpers.pluralize(hours,'@(# hours ago,# hour ago,# hours ago,# hours ago)');var days=(hours/24)>>0;if(days<30)return Thelpers.pluralize(days,'@(# days ago,# day ago,# days ago,# days ago)');var months=(days/29)>>0;if(months<12)return Thelpers.pluralize(months,'@(# months ago,# month ago,# months ago,# months ago)');var years=(months/12)>>0;return Thelpers.pluralize(years,'@(# years ago,# year ago,# years ago,# years ago)')};Thelpers.time2=function(value){return value?'<span class="ta-time" data-time="{0}" title="{2}">{1}</span>'.format(value.getTime(),Thelpers.time(value),value.format(null)):value};ON('knockknock',function(){$('.ta-time').each(function(){var el=$(this);el.html(Thelpers.time(new Date(+el.attrd('time'))))})});
 
 		// Code lists
-		CLINIT('resources', next => TAPI('resources', next), true);
+		CLINIT('resources', next => TAPI('Settings|resources', next), true);
 
 	</script>
 

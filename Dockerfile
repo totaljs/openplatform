@@ -9,7 +9,7 @@ RUN mkdir -p /www/definitions/
 RUN mkdir -p /www/plugins/
 RUN mkdir -p /www/public/
 RUN mkdir -p /www/resources/
-RUN mkdir -p /www/schemas/
+RUN mkdir -p /www/actions/
 RUN mkdir -p /www/views/
 
 COPY controllers/ ./controllers/
@@ -17,7 +17,7 @@ COPY definitions/ ./definitions/
 COPY plugins/ ./plugins/
 COPY public/ ./public/
 COPY resources/ ./resources/
-COPY schemas/ ./schemas/
+COPY actions/ ./actions/
 COPY views/ ./views/
 COPY database.sql .
 COPY index.js .

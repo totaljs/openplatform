@@ -1,7 +1,7 @@
 exports.install = function() {
 	ROUTE('-GET     /*', '#login/index');
-	ROUTE('-POST    /api/login/   --> Login/login');
-	ROUTE('-POST    /api/reset/   --> Login/reset');
+	ROUTE('-POST    /api/login/   --> Login');
+	ROUTE('-POST    /api/reset/   --> Login|reset');
 	// ROUTE('-POST    /api/create/  --> Login/create');
 };
 

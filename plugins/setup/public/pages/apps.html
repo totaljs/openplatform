@@ -42,7 +42,7 @@
 		};
 
 		exports.refresh = function(el) {
-			exports.tapi('apps ERROR @showloading', function(response) {
+			exports.tapi('Apps|list ERROR @showloading', function(response) {
 				for (let m of response) {
 					let index = m.url.indexOf('/', 9);
 					if (index !== -1)
@@ -78,7 +78,7 @@
 		};
 
 		exports.detail = function(row) {
-			exports.tapi('apps_read/' + ATTRD(row) + ' ERROR @showloading', function(response) {
+			exports.tapi('Apps|read ERROR @showloading', {id: ATTRD(row) }, function(response) {
 				SET('formapp @reset @hideloading', response);
 				SET('common.form', 'formapp');
 			});
@@ -89,7 +89,7 @@
 			if (model.checked.length) {
 				EXEC('-approve/show', '@(Are you sure you want to remove selected apps?)', '@(Remove)', function() {
 					model.checked.wait(function(item, next) {
-						exports.tapi('apps_remove/{id}'.arg(item), next);
+						exports.tapi('Apps|remove', {id: item.id }, next);
 					}, function() {
 						EXEC('-notify/success', '@(Done.)');
 						exports.refresh();

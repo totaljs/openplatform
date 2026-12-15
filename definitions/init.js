@@ -92,7 +92,7 @@ async function makestats() {
 // Authorization
 function auth() {
 
-	NEWPUBLISH('Session.create', 'id,sessionid,photo,name,language,sa:Boolean,color:Color,isreset:Boolean,sounds:Boolean,notifications:Boolean,unread:Number');
+	NEWPUBLISH('Session.create', 'id,photo,sessionid,name,language,sa:Boolean,color:Color,isreset:Boolean,sounds:Boolean,notifications:Boolean,unread:Number');
 
 	var options = {};
 	var onprofile = (userid, callback) => DATA.one('op.tbl_user').fields('id,photo,name,language,sa,color,interface,isreset,darkmode,sounds,notifications,unread').id(userid).where('isconfirmed=TRUE AND isdisabled=FALSE AND isinactive=FALSE AND isremoved=FALSE').callback(callback);
@@ -169,7 +169,7 @@ function auth() {
 		obj.dtexpire = NOW.add(CONF.auth_cookie_expire || '1 month');
 		obj.dtcreated = NOW;
 
-		DB().insert('op.tbl_session', obj).callback(function() {
+		DATA.insert('op.tbl_session', obj).callback(function() {
 			options.authcookie($, obj.id, userid, CONF.auth_cookie_expire);
 			callback && callback(null, obj);
 		});

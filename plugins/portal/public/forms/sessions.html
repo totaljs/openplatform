@@ -45,15 +45,15 @@
 		};
 
 		exports.refresh = function() {
-			exports.tapi('sessions ERROR', 'items @hideloading');
+			exports.tapi('Account|sessions ERROR @showloading', 'items @hideloading');
 		};
 
 		exports.cancel = function(el) {
-			SETTER('approve/show', '@(Are you sure you want to cancel selected session?)', '"far fa-trash-alt" @(Cancel)', function() {
+			SETTER('approve/show', '@(Are you sure you want to cancel selected session?)', ':ti ti-remove: @(Cancel)', function() {
 				var id = ATTRD(el);
 				var model = exports.model;
 				var item = model.items.findItem('id', id);
-				exports.tapi('sessions_remove/{0} ERROR'.format(id), function() {
+				exports.tapi('Account|sessions|remove ERROR @showloading', { id: id }, function() {
 					if (item.current)
 						location.href = '/';
 					else
@@ -63,15 +63,15 @@
 		};
 
 		exports.clear = function() {
-			SETTER('approve/show', '@(Are you sure you want to clear all unused sessions?)', '"far fa-trash-alt" @(Clear)', function() {
-				SETTER('loading/show');
+			SETTER('approve/show', '@(Are you sure you want to clear all unused sessions?)', ':ti ti-remove: @(Clear)', function() {
+				FLAGS('@showloading');
 				exports.model.items.wait(function(item, next) {
 					if (item.current)
 						next();
 					else
-						exports.tapi('sessions_remove/' + item.id, next);
+						exports.tapi('Account|sessions|remove', { id: item.id }, next);
 				}, function() {
-					SETTER('message/success', '@(Done, unused sessions have been removed)');
+					SETTER('message/success @hideloading', '@(Done, unused sessions have been removed)');
 					exports.refresh();
 				});
 			});

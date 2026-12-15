@@ -1,4 +1,4 @@
-<ui-component name="intro" path="common.form" config="if:formwelcome;exec:?/submit;next:@(Next);close:@(Setup)" class="hidden" plugin="~PATH~">
+<ui-component name="intro" path="*form" config="if:formwelcome;exec:?/submit;next:@(Next);close:@(Setup)" class="hidden CLASS" plugin="CLASS">
 
 	<figure>
 		<div class="padding">
@@ -22,7 +22,7 @@
 
 	PLUGIN(function(exports) {
 		exports.submit = function(hide) {
-			EXEC('common/setup');
+			EXEC('*/setup');
 		};
 	});
 

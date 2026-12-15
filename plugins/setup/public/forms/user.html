@@ -1,8 +1,8 @@
 <ui-component name="box" path="common.form" config="if:~PATH~;icon:user;autofocus:true;reload:?/reload;scrollbar:1;submit:?/submit;width:600;scrollbarshadow:1" class="hidden" plugin="~PATH~">
 
 	<nav>
-		<button class="exec" data-exec="?/copy" title="@(Copy settings)"><i class="ti ti-copy nmr"></i></button>
-		<button class="exec" data-exec="?/paste" title="@(Paste settings)"><i class="ti ti-paste nmr"></i></button>
+		<button class="exec" data-exec="?/copy"><i class="ti ti-copy"></i>@(Copy)</button>
+		<button class="exec" data-exec="?/paste"><i class="ti ti-paste"></i>@(Paste)</button>
 	</nav>
 
 	<div class="padding bg-smoke">
@@ -15,17 +15,6 @@
 		</div>
 	</div>
 	<div class="padding">
-
-		<ui-component name="choose" path="?.gender" config="selector:div;limit:1" class="iconmenu m">
-			<div data-id="male">
-				<i class="ti ti-male"></i>
-				<span>@(Male)</span>
-			</div>
-			<div data-id="female">
-				<i class="ti ti-female"></i>
-				<span>@(Female)</span>
-			</div>
-		</ui-component>
 
 		<div class="grid-3" style="margin-top:20px">
 			<div class="m">
@@ -43,13 +32,14 @@
 			<ui-component name="input" path="?.groups" config="innerlabel:1;multiple:1;dirsource:%groups;placeholder:@(Choose groups)">@(Groups)</ui-component>
 		</div>
 
-		<ui-component name="colorselector" path="?.color" class="m"></ui-component>
-
 		<ui-component name="input" path="?.sounds" config="type:checkbox" default="true">@(Enable sounds)</ui-component>
+		<ui-bind path="?" config="show:common.ismail || (value && value.is2fa)" class="hidden">
+			<ui-component name="input" path="?.is2fa" config="type:checkbox" default="common.ismail">@(Enable two-factor authentication)</ui-component>
+		</ui-bind>
 		<ui-component name="input" path="?.notifications" config="type:checkbox" default="true">@(Enable notifications)</ui-component>
 		<hr />
 		<ui-component name="input" path="?.isconfirmed" config="type:checkbox">@(User email address is confirmed)</ui-component>
-		<ui-component name="input" path="?.isdisabled" config="type:checkbox">@(Disable user account)</ui-component>
+		<ui-component name="input" path="?.isdisabled" config="type:checkbox">@(Ban the user account)</ui-component>
 		<ui-component name="input" path="?.isinactive" config="type:checkbox">@(User account is inactive)</ui-component>
 		<ui-component name="input" path="?.sa" config="type:checkbox"><b class="red">@(Super privileges)</b></ui-component>
 		<hr />
@@ -73,7 +63,13 @@
 
 	PLUGIN(function(exports) {
 
+		let caller;
+
 		exports.reload = function(com) {
+
+			if (!caller)
+				caller = exports.caller;
+
 			var model = exports.model;
 			var id = model ? model.id : null;
 			com.reconfigure({ title: id ? '@(Update user)' : '@(Create user)' });
@@ -81,10 +77,10 @@
 
 		exports.submit = function(hide) {
 			var model = exports.form;
-			exports.tapi((model.id ? ('users_update/' + model.id) : 'users_create') + ' @showloading', model, ERROR(function() {
+			exports.tapi((model.id ? ('Users|update') : 'Users|create') + ' @showloading ERROR', model, function() {
 				hide();
-				exports.caller && exports.caller.exec('refresh');
-			}));
+				caller.exec('refresh');
+			});
 		};
 
 		exports.copy = function() {

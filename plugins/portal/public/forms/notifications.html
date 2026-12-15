@@ -1,17 +1,17 @@
 <style>
-	.~PATH~ figure { padding: 8px 10px; border-radius: var(--radius); cursor: default; font-size: 13px; line-height: 16px; min-height: 55px; color: #888; }
-	.~PATH~ figure.exec { cursor: pointer; }
-	.~PATH~ figure:hover { background-color: #F8F8F8; }
-	.~PATH~ figure .photo { float: left; width: 40px; height: 40px; border-radius: var(--radius); margin-right: 10px; }
-	.~PATH~ figure .photo img { max-width: auto; width: 100%; height: auto; }
-	.~PATH~ figure .date { font-size: 11px; color: #999; margin-top: 3px; }
-	.~PATH~ figure .name { font-size: 12px; color: #333; margin: 0 0 3px; font-weight: bold; }
-	.~PATH~ figure .name i { margin-right: 5px; }
-	.~PATH~ figure.unread { color: #000; }
-	.~PATH~ figure.unread .date { font-weight: bold; color: var(--color); }
+	.CLASS figure { padding: 8px 10px; border-radius: var(--radius); cursor: default; font-size: 13px; line-height: 16px; min-height: 55px; color: #888; }
+	.CLASS figure.exec { cursor: pointer; }
+	.CLASS figure:hover { background-color: #F8F8F8; }
+	.CLASS figure .photo { float: left; width: 40px; height: 40px; border-radius: var(--radius); margin-right: 10px; }
+	.CLASS figure .photo img { max-width: auto; width: 100%; height: auto; }
+	.CLASS figure .date { font-size: 11px; color: #999; margin-top: 3px; }
+	.CLASS figure .name { font-size: 12px; color: #333; margin: 0 0 3px; font-weight: bold; }
+	.CLASS figure .name i { margin-right: 5px; }
+	.CLASS figure.unread { color: #000; }
+	.CLASS figure.unread .date { font-weight: bold; color: var(--color); }
 </style>
 
-<ui-component name="box" path="common.panel" config="if:~PATH~;icon:ti ti-comments;title:@(Notifications);reload:?/reload;scrollbar:1;menu:?/menu;align:right;padding:15;background:false;width:350;closeoutside:1" class="hidden ~PATH~" plugin="~PATH~">
+<ui-component name="box" path="*panel" config="if:~PATH~;icon:ti ti-comments;title:@(Notifications);reload:?/reload;scrollbar:1;menu:?/menu;align:right;padding:15;background:false;width:350;closeoutside:1" class="hidden CLASS" plugin="CLASS">
 	<nav>
 		<ui-bind path="?.items" config="show:value && value.length">
 			<button class="exec" data-exec="?/clear"><i class="ti ti-trash"></i>@(Clear)</button>
@@ -55,15 +55,15 @@
 			var model = exports.model;
 			var id = ATTRD(el);
 			var item = model.items.findItem('id', id);
-			EXEC('common/open', item.appid, item.path);
+			EXEC('*/open', item.appid, item.path);
 		};
 
 		exports.clear = function() {
-			exports.tapi('notifications_clear ERROR', () => exports.set('items', EMPTYARRAY));
+			exports.tapi('Account|notifications|clear ERROR', () => exports.set('items', EMPTYARRAY));
 		};
 
 		exports.refresh = function() {
-			exports.tapi('notifications ERROR', function(response) {
+			exports.tapi('Account|notifications ERROR', function(response) {
 				prev = 0;
 				SET('user.unread', 0);
 				exports.set('items', response);

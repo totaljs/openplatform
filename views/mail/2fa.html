@@ -1,0 +1,12 @@
+@{layout('mail/layout')}
+
+<div>
+	<div style="font-size:16px;font-weight:bold;margin-bottom:10px">@(Two-factor authentication)</div>
+	@(Use the verification code below to complete your sign-in.)
+	<div style="margin-top:15px;color:#888">@(If you did not attempt to sign in, you can safely ignore this email.)</div>
+</div>
+<br>
+<div style="border-top:1px solid rgba(100,100,100,0.2)">
+	<div style="margin:15px 0 5px;color:gray">@(Verification code):</div>
+	<div style="font-size:22px;font-weight:bold;letter-spacing:4px">@{model.code}</div>
+</div>

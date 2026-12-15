@@ -38,7 +38,7 @@
 			// Added support for ?reqtoken=TOKEN&restoken=TOKEN
 			var query = parseQuery(form.url);
 
-			exports.tapi(QUERIFY('apps_download', { url: form.url }) + ' @showloading ERROR', function(response) {
+			exports.tapi(QUERIFY('Apps|download', { url: form.url }) + ' @showloading ERROR', function(response) {
 
 				var model = {};
 

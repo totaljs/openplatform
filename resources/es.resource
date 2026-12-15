@@ -280,3 +280,27 @@ T189bd17  : Las opciones SMTP deben estar en formato JSON válido, según la doc
 T1hw0tk2  : El servicio de mensajes Total.js te permite capturar datos de OpenPlatform utilizando la interfaz de programación visual Total.js Flow.
 T19ewry0  : Idioma
 T1h2tt0h  : Por defecto
+T12khhw1  : Debes ingresar tu contraseña actual
+T1dwtg0o  : Demasiados intentos, inténtalo más tarde
+T5mcvij   : Contraseña actual no válida
+Trtm7gk   : La verificación en dos pasos necesita un servidor de correo configurado
+T1r9dfdw  : El enlace ha caducado, solicita uno nuevo en Restablecer la contraseña
+Tcdn6f7   : No se puede enviar el código de verificación porque el servidor de correo no está configurado. Contacta con tu administrador.
+T1detyxs  : Código de verificación no válido.
+T3q47i3   : El código de verificación ha caducado.
+Tdte2m8   : Código de verificación
+T123q07   : No se pudo enviar el código de verificación, inténtalo más tarde
+Tupeedf   : Hemos enviado un código de verificación a tu correo electrónico. Ingrésalo en el campo de abajo.
+T12p5036  : Código de verificación
+T1h8u4zo  : Enviar un código nuevo
+Tfdpcnr   : Usar otra cuenta
+Tvd6ci5   : Hemos enviado un nuevo código de verificación a tu correo electrónico.
+Teouru3   : Activar la verificación en dos pasos
+T2nvg3r   : Ingresa tu contraseña actual
+Ttrq7wi   : Contraseña actual
+T1uhrvdd  : La contraseña es necesaria para cambiar el correo electrónico o desactivar la verificación en dos pasos.
+T1cffni1  : El servidor de correo es necesario porque algunas cuentas usan la verificación en dos pasos
+Ty9z5oo   : Verificación en dos pasos
+T1ehwh0f  : Usa el siguiente código de verificación para completar el inicio de sesión.
+Te1zg8v   : Si no has intentado iniciar sesión, puedes ignorar este correo electrónico.
+T12st     : 2FA

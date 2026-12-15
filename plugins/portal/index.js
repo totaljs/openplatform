@@ -27,14 +27,14 @@ function index($) {
 
 		$.query.redirect = '';
 
-		DATA.read('op.tbl_app').fields('id').search('url', app, 'beg').where('isremoved=FALSE AND isdisabled=FALSE AND (isexternal=TRUE OR isnewtab=TRUE)').error(404).callback(function(err, response) {
+		DATA.read('op.tbl_app').fields('id').query('(url={0} OR starts_with(url,{1}))'.format(PG_ESCAPE(app), PG_ESCAPE(app + '/'))).where('isremoved=FALSE AND isdisabled=FALSE AND (isexternal=TRUE OR isnewtab=TRUE)').error(404).callback(function(err, response) {
 
 			if (err) {
 				index($);
 				return;
 			}
 
-			ACTION('Account/run', null, $).params({ appid: response.id }).user($.user).callback(function(err, response) {
+			ACTION('Account|run', { id: response.id }, $).user($.user).callback(function(err, response) {
 
 				if (err) {
 					index($);
@@ -46,7 +46,7 @@ function index($) {
 				if (token[token.length - 1] === '&')
 					token = token.substring(0, token.length - 1);
 
-				redirect = redirect + (redirect.includes('&') ? '&' : '?') + token;
+				redirect = redirect + (redirect.includes('?') ? '&' : '?') + token;
 				$.redirect(redirect);
 			});
 

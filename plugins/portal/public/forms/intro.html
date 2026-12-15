@@ -1,4 +1,4 @@
-<ui-component name="intro" path="common.form" config="if:formintro;exec:?/submit;next:@(Next);close:@(Done)" class="hidden" plugin="~PATH~">
+<ui-component name="intro" path="*form" config="if:formintro;exec:?/submit;next:@(Next);close:@(Done)" class="hidden CLASS" plugin="CLASS">
 
 	<figure>
 		<div class="padding">
@@ -26,7 +26,7 @@
 	PLUGIN(function(exports) {
 
 		exports.submit = function(hide) {
-			EXEC('common/' + (user.isreset ? 'password' : 'settings'));
+			EXEC('*/' + (user.isreset ? 'password' : 'settings'));
 		};
 
 	});
