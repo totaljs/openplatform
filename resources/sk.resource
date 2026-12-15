@@ -308,8 +308,6 @@ Tp4ukc       : Zobraziť menej
 T135zxc9     : Otvorenia
 Ttvm2to      : Najčastejšie otvárané aplikácie
 Tk234e3      : Najvyššie maximum
-Tj0dy2d      : Stolové počítače dnes
-Tr36e00      : Mobilné zariadenia dnes
 T1evwh7x     : Aplikácie a oprávnenia
 Tggh3ek      : Členovia skupiny môžu otvárať zapnuté aplikácie. Oprávnenia sa posielajú aplikácii.
 Tes555x      : Hľadaj aplikácie a oprávnenia
@@ -327,3 +325,5 @@ Tbl5jco      : Synchronizované aplikácie
 Twc6ft0      : Prístup
 T1z3         : Zapnutá
 T1p3j        : Vypnutá
+Tdvkxt6      : z otvorených relácií
+T157dmj3     : Systém

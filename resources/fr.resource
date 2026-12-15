@@ -308,8 +308,6 @@ Tp4ukc       : Afficher moins
 T135zxc9     : Ouvertures
 Ttvm2to      : Applications les plus ouvertes
 Tk234e3      : Pic record
-Tj0dy2d      : Ordinateurs de bureau aujourd’hui
-Tr36e00      : Appareils mobiles aujourd’hui
 T1evwh7x     : Applications et autorisations
 Tggh3ek      : Les membres du groupe peuvent ouvrir les applications activées. Les autorisations sont envoyées à l’application.
 Tes555x      : Cherche des applications et des autorisations
@@ -327,3 +325,5 @@ Tbl5jco      : Apps synchronisées
 Twc6ft0      : Accès
 T1z3         : Activée
 T1p3j        : Désactivée
+Tdvkxt6      : des sessions ouvertes
+T157dmj3     : Système

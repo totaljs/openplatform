@@ -317,8 +317,6 @@ Tp4ukc       : Ver menos
 T135zxc9     : Aperturas
 Ttvm2to      : Apps más abiertas
 Tk234e3      : Máximo histórico
-Tj0dy2d      : Ordenadores hoy
-Tr36e00      : Dispositivos móviles hoy
 T1evwh7x     : Apps y permisos
 Tggh3ek      : Los miembros del grupo pueden abrir las apps activadas. Los permisos se envían a la app.
 Tes555x      : Busca apps y permisos
@@ -336,3 +334,5 @@ Tbl5jco      : Apps sincronizadas
 Twc6ft0      : Acceso
 T1z3         : Activada
 T1p3j        : Desactivada
+Tdvkxt6      : de las sesiones abiertas
+T157dmj3     : Sistema

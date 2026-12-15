@@ -308,8 +308,6 @@ Tp4ukc       : Show less
 T135zxc9     : Opened
 Ttvm2to      : Most opened apps
 Tk234e3      : Highest peak
-Tj0dy2d      : Desktop computers today
-Tr36e00      : Mobile devices today
 T1evwh7x     : Apps and permissions
 Tggh3ek      : Members of the group can open the switched on apps. Permissions are sent to the app.
 Tes555x      : Search apps and permissions
@@ -327,3 +325,5 @@ Tbl5jco      : Synced apps
 Twc6ft0      : Access
 T1z3         : On
 T1p3j        : Off
+Tdvkxt6      : of open sessions
+T157dmj3     : System
