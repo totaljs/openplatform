@@ -295,7 +295,6 @@ Ty9z5oo      : Dvojfaktorové overenie
 T1ehwh0f     : Prihlásenie je možné dokončiť overovacím kódom nižšie.
 Te1zg8v      : Ak nešlo o vlastný pokus o prihlásenie, tento e-mail je možné ignorovať.
 T12st        : 2FA
-T15i86i3     : Odberatelia
 T1wt280r     : Používatelia online
 T15xijfj     : oproti včerajšku
 T12rd1pc     : Maximum dnes
@@ -324,3 +323,4 @@ T19k1zin     : Žiadna ikona nemá tento názov.
 T10ylh5b     : Ľubovoľná farba
 T19579       : Kopírovať
 T12tic5v     : Použité farby
+Tbl5jco      : Synchronizované aplikácie

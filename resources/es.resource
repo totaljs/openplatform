@@ -304,7 +304,6 @@ Ty9z5oo   : Verificación en dos pasos
 T1ehwh0f  : Usa el siguiente código de verificación para completar el inicio de sesión.
 Te1zg8v   : Si no has intentado iniciar sesión, puedes ignorar este correo electrónico.
 T12st     : 2FA
-T15i86i3     : Suscriptores
 T1wt280r     : Usuarios conectados
 T15xijfj     : frente a ayer
 T12rd1pc     : Máximo de hoy
@@ -333,3 +332,4 @@ T19k1zin     : Ningún icono tiene este nombre.
 T10ylh5b     : Cualquier color
 T19579       : Copiar
 T12tic5v     : Colores usados
+Tbl5jco      : Apps sincronizadas

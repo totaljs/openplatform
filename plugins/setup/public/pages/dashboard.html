@@ -28,7 +28,9 @@
 						<div class="info">
 							<div><i class="ti ti-users"></i>@(Open sessions): <b>{{ value.sessions }}</b></div>
 							<div><i class="ti ti-database"></i>@(Registered users): <b>{{ value.users }}</b></div>
-							<div><i class="ti ti-sync"></i>@(Subscribers): <b>{{ value.clients }}</b></div>
+							{{ if value.sync }}
+							<div><i class="ti ti-sync"></i>@(Synced apps): <b>{{ value.clients }}</b></div>
+							{{ fi }}
 							<div><i class="ti ti-microchip"></i>@(Used memory): <b>{{ value.memory }} MB</b></div>
 						</div>
 					</script>
@@ -94,7 +96,7 @@
 					apps.push({ id: m.id, name: m.name, icon: m.icon || 'ti ti-rocket', value: m.logged });
 
 				var model = {};
-				model.info = { sessions: response.sessions, users: response.users, clients: response.clients, memory: response.memory };
+				model.info = { sessions: response.sessions, users: response.users, clients: response.clients, sync: response.sync, memory: response.memory };
 				model.online = response.online;
 				model.peak = { value: response.today.maxlogged, previous: yesterday.maxlogged, trend: peak.slice(-14) };
 				model.active = { value: response.active, target: response.users };

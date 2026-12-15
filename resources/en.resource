@@ -295,7 +295,6 @@ Ty9z5oo      : Two-factor authentication
 T1ehwh0f     : Use the verification code below to complete your sign-in.
 Te1zg8v      : If you did not attempt to sign in, you can safely ignore this email.
 T12st        : 2FA
-T15i86i3     : Subscribers
 T1wt280r     : Online users
 T15xijfj     : vs yesterday
 T12rd1pc     : Peak today
@@ -324,3 +323,4 @@ T19k1zin     : No icon has this name.
 T10ylh5b     : Any color
 T19579       : Copy
 T12tic5v     : Used colors
+Tbl5jco      : Synced apps

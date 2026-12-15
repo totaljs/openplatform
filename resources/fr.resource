@@ -295,7 +295,6 @@ Ty9z5oo      : Authentification à deux facteurs
 T1ehwh0f     : Le code de vérification ci-dessous permet de terminer la connexion.
 Te1zg8v      : En l'absence de tentative de connexion, ce courriel peut être ignoré.
 T12st        : 2FA
-T15i86i3     : Abonnés
 T1wt280r     : Utilisateurs en ligne
 T15xijfj     : par rapport à hier
 T12rd1pc     : Pic du jour
@@ -324,3 +323,4 @@ T19k1zin     : Aucune icône ne porte ce nom.
 T10ylh5b     : N'importe quelle couleur
 T19579       : Copier
 T12tic5v     : Couleurs utilisées
+Tbl5jco      : Apps synchronisées
