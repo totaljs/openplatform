@@ -295,3 +295,27 @@ Ty9z5oo      : Two-factor authentication
 T1ehwh0f     : Use the verification code below to complete your sign-in.
 Te1zg8v      : If you did not attempt to sign in, you can safely ignore this email.
 T12st        : 2FA
+T15i86i3     : Subscribers
+T1wt280r     : Online users
+T15xijfj     : vs yesterday
+T12rd1pc     : Peak today
+Ts7a5n7      : of registered users
+Tt8qoah      : Active in 30 days
+T1vccwlx     : Online users in the last 30 days
+Tn8jqfx      : sessions
+T1cji78t     : Devices of open sessions
+T1ugxx5q     : Show all
+Tp4ukc       : Show less
+T135zxc9     : Opened
+Ttvm2to      : Most opened apps
+Tk234e3      : Highest peak
+Tj0dy2d      : Desktop computers today
+Tr36e00      : Mobile devices today
+T1evwh7x     : Apps and permissions
+Tggh3ek      : Members of the group can open the switched on apps. Permissions are sent to the app.
+Tes555x      : Search apps and permissions
+T1ev5        : All
+T1g5zs       : None
+Tz585pv      : No apps found
+Tf8ho1l      : The app has no permissions
+Tu1lrej      : # of # apps

@@ -1,21 +1,51 @@
 <style>
-	.~PATH~ .item > div, .~PATH~ .checkboxes .item { line-height: 17px; font-size: 12px; cursor: pointer; position: relative; display: inline-block; width: 33.33%; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
-	.~PATH~ .item label { vertical-align: middle; cursor: pointer; }
-	.~PATH~ .item span { vertical-align: middle; }
-	.~PATH~ .item .selection { margin-right: 5px; }
-	.~PATH~ .item.selected span i { display: block; }
-	.~PATH~ .item.selected span { border-color: #000; }
-	.~PATH~ .caption2 label { font-size: 14px; font-weight: normal; color: #777; }
-	.~PATH~ .caption2 label .selection { border-width: 2px; }
-	.~PATH~ .caption2 label .selection i { line-height: 12px; }
-	.~PATH~ figure { background-color: #F6E6E6; margin: 10px 0; padding: 5px 10px 2px; border-radius: var(--radius); }
-	.~PATH~ .caption2 { height: 26px; }
-	.~PATH~ .caption2 .selection { margin: 3px 5px 0 0; }
-	.~PATH~ .caption2.selected > label { font-weight: bold; color: #000; }
-	.~PATH~ .checkboxes { display: none; }
-	.~PATH~ .checked .caption2 { margin-left: 0; }
-	.~PATH~ .checked { background-color: #FFFEDF; margin: 10px 0; padding: 5px 10px; border-radius: var(--radius); }
-	.~PATH~ .checked .checkboxes { display: block; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 10px; }
+	.~PATH~ .hint { font-size: 12px; color: #777; margin-bottom: 10px; }
+
+	.ui-grouppermissions-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+	.ui-grouppermissions-search { flex: 1; min-width: 0; position: relative; }
+	.ui-grouppermissions-search i { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: #999; font-size: 12px; pointer-events: none; }
+	.ui-grouppermissions-search input { box-sizing: border-box; width: 100%; height: 32px; border: 1px solid #E0E0E0; border-radius: var(--radius, 5px); padding: 0 10px 0 30px; font-size: 13px; background-color: #FFF; color: #000; outline: 0; }
+	.ui-grouppermissions-search input:focus { border-color: var(--color); box-shadow: 0 0 0 2px rgba(var(--rgb), .15); }
+	.ui-grouppermissions-summary { flex-shrink: 0; font-size: 12px; color: #777; white-space: nowrap; }
+	.ui-grouppermissions-list { border: 1px solid #E0E0E0; border-radius: var(--radius, 5px); overflow: hidden; }
+	.ui-grouppermissions-item { border-top: 1px solid #ECECEC; }
+	.ui-grouppermissions-item:first-child { border-top: 0; }
+	.ui-grouppermissions-app { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; margin: 0; padding: 8px 12px; background: none; cursor: pointer; font: inherit; color: inherit; text-align: left; }
+	.ui-grouppermissions-app:hover { background-color: #F8F8F8; }
+	.ui-grouppermissions-icon { width: 26px; height: 26px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; color: #FFF; font-size: 13px; flex-shrink: 0; opacity: .45; transition: opacity .2s; }
+	.ui-grouppermissions-name { flex: 1; font-size: 13px; color: #777; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.ui-grouppermissions-count { font-size: 11px; color: #999; font-variant-numeric: tabular-nums; }
+	.ui-grouppermissions-switch { position: relative; width: 32px; height: 18px; border-radius: 9px; background-color: #D0D0D0; flex-shrink: 0; transition: background-color .2s; }
+	.ui-grouppermissions-switch:after { content: ''; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background-color: #FFF; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: transform .2s; }
+	.ui-grouppermissions-on .ui-grouppermissions-icon { opacity: 1; }
+	.ui-grouppermissions-on .ui-grouppermissions-name { color: #000; font-weight: 600; }
+	.ui-grouppermissions-on .ui-grouppermissions-switch { background-color: var(--color); }
+	.ui-grouppermissions-on .ui-grouppermissions-switch:after { transform: translateX(14px); }
+	.ui-grouppermissions-perms { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 12px 12px 48px; }
+	.ui-grouppermissions-perm { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; border: 1px solid #DADADA; border-radius: 13px; background-color: #FFF; color: #555; font: inherit; font-size: 12px; cursor: pointer; }
+	.ui-grouppermissions-perm i { display: none; font-size: 10px; }
+	.ui-grouppermissions-perm:hover { border-color: #A0A0A0; }
+	.ui-grouppermissions-perm[aria-pressed="true"] { border-color: var(--color); background-color: rgba(var(--rgb), .1); color: #000; }
+	.ui-grouppermissions-perm[aria-pressed="true"] i { display: inline; color: var(--color); }
+	.ui-grouppermissions-bulks { margin-left: auto; display: inline-flex; gap: 10px; }
+	.ui-grouppermissions-bulk { border: 0; background: none; padding: 0; font: inherit; font-size: 11px; color: var(--color); cursor: pointer; }
+	.ui-grouppermissions-bulk:hover { text-decoration: underline; }
+	.ui-grouppermissions-noperms { font-size: 12px; color: #999; }
+	.ui-grouppermissions-empty { padding: 20px; text-align: center; font-size: 12px; color: #999; }
+	.ui-grouppermissions button:focus-visible { outline: 2px solid var(--color); outline-offset: -2px; }
+	.ui-grouppermissions-perm:focus-visible, .ui-grouppermissions-bulk:focus-visible { outline-offset: 2px; }
+
+	.ui-dark .~PATH~ .hint, .ui-dark .ui-grouppermissions-summary { color: #999; }
+	.ui-dark .ui-grouppermissions-search input { background-color: #222; border-color: #404040; color: #E0E0E0; }
+	.ui-dark .ui-grouppermissions-list { border-color: #404040; }
+	.ui-dark .ui-grouppermissions-item { border-color: #333; }
+	.ui-dark .ui-grouppermissions-app:hover { background-color: #2A2A2A; }
+	.ui-dark .ui-grouppermissions-name { color: #999; }
+	.ui-dark .ui-grouppermissions-on .ui-grouppermissions-name { color: #FFF; }
+	.ui-dark .ui-grouppermissions-switch { background-color: #505050; }
+	.ui-dark .ui-grouppermissions-on .ui-grouppermissions-switch { background-color: var(--color); }
+	.ui-dark .ui-grouppermissions-perm { background-color: #222; border-color: #454545; color: #BBB; }
+	.ui-dark .ui-grouppermissions-perm[aria-pressed="true"] { color: #FFF; background-color: rgba(var(--rgb), .25); }
 </style>
 
 <ui-component name="box" path="*form" config="if:CLASS;icon:folder;autofocus:true;reload:?/reload;scrollbar:1;submit:?/submit;width:700;scrollbarshadow:1" class="hidden CLASS" plugin="CLASS">
@@ -47,34 +77,11 @@
 		</div>
 		<br />
 
-		<div class="panel">
-			<label><i class="ti ti-rocket"></i>@(Allowed apps)</label>
-			<div style="padding:var(--gap)" class="bg-smoke">
-				<ui-component name="showcheckboxes" path="?.permissions" class="block">
-					<ui-component name="selection" path="?.permissions" config="datasource:%permissions;click:.item;selector:.item;dblclickselectall:false">
-						<ui-bind path="%apps" config="template">
-							{{ foreach m in value }}
-							<figure>
-								<div class="caption2 item appid" data-id="_{{ m.id }}">
-									<label><span class="selection mr5"><i class="ti ti-check"></i></span>{{ m.name }}</label>
-								</div>
-								{{ if m.permissions.length }}
-								<div class="checkboxes">
-									{{ foreach p in m.permissions }}
-										<div class="item" data-id="{{ p.id }}">
-											<span class="selection"><i class="ti ti-check"></i></span>
-											<label>{{ p.name }}</label>
-										</div>
-									{{ end }}
-								</div>
-								{{ fi }}
-							</figure>
-							{{ end }}
-						</ui-bind>
-					</ui-component>
-				</ui-component>
-			</div>
+		<div class="caption m">
+			<label>@(Apps and permissions)</label>
 		</div>
+		<div class="hint">@(Members of the group can open the switched on apps. Permissions are sent to the app.)</div>
+		<ui-component name="grouppermissions" path="?.permissions" config="datasource:%apps;search:@(Search apps and permissions);all:@(All);none:@(None);empty:@(No apps found);noperms:@(The app has no permissions);summary:@(# of # apps)"></ui-component>
 
 	</div>
 	<nav>
@@ -87,19 +94,142 @@
 
 <script>
 
-	COMPONENT('showcheckboxes', function(self) {
+	COMPONENT('grouppermissions', 'search:Search;all:All;none:None;empty:No apps;noperms:No permissions;summary:# of #', function(self, config, cls) {
 
-		var rebind = function() {
-			var elements = self.element.find('.appid');
-			for (var i = 0; i < elements.length; i++) {
-				var el = $(elements[i]);
-				var is = el.hclass('selected');
-				el.closest('figure').tclass('checked', is);
+		var cls2 = '.' + cls;
+		var apps = [];
+		var search = '';
+		var list;
+
+		self.make = function() {
+
+			self.aclass(cls);
+			self.html('<div class="{0}-header"><div class="{0}-search"><i class="ti ti-search"></i><input type="search" autocomplete="off" /></div><div class="{0}-summary" aria-live="polite"></div></div><div class="{0}-list"></div>'.format(cls));
+			self.find('input').attr('placeholder', config.search).attr('aria-label', config.search);
+
+			list = self.find(cls2 + '-list');
+
+			self.event('input', 'input', function() {
+				search = this.value.toSearch();
+				self.render();
+			});
+
+			self.event('click', cls2 + '-app', function() {
+				var id = '_' + $(this).attrd('id');
+				var value = self.current();
+				var app = apps.findItem('id', id.substring(1));
+				if (value.includes(id)) {
+					value = value.remove(id);
+					for (var m of app.permissions)
+						value = value.remove(m.id);
+				} else
+					value.push(id);
+				self.modify(value);
+			});
+
+			self.event('click', cls2 + '-perm', function() {
+				var el = $(this);
+				var id = el.attrd('id');
+				var value = self.current();
+				if (value.includes(id))
+					value = value.remove(id);
+				else
+					value.push(id);
+				self.modify(value);
+			});
+
+			self.event('click', cls2 + '-bulk', function() {
+				var el = $(this);
+				var app = apps.findItem('id', el.attrd('id'));
+				var value = self.current();
+				var add = el.attrd('type') === 'all';
+				for (var m of app.permissions) {
+					value = value.remove(m.id);
+					add && value.push(m.id);
+				}
+				self.modify(value);
+			});
+		};
+
+		self.configure = function(key, value) {
+			if (key === 'datasource')
+				self.datasource(value, function(value) {
+					apps = value || [];
+					self.render();
+				});
+		};
+
+		self.current = function() {
+			return (self.get() || []).slice(0);
+		};
+
+		self.render = function() {
+
+			var value = self.get() || [];
+			var focused = document.activeElement;
+			var focusid = focused && list[0].contains(focused) ? (focused.getAttribute('data-key')) : null;
+			var builder = [];
+			var count = 0;
+
+			for (var app of apps) {
+
+				var on = value.includes('_' + app.id);
+				var matched = !search || app.name.toSearch().includes(search);
+
+				on && count++;
+
+				if (!matched) {
+					for (var m of app.permissions) {
+						if (m.name.toSearch().includes(search)) {
+							matched = true;
+							break;
+						}
+					}
+				}
+
+				if (!matched)
+					continue;
+
+				var selected = 0;
+				for (var m of app.permissions) {
+					if (value.includes(m.id))
+						selected++;
+				}
+
+				var sub = app.permissions.length ? (selected + ' / ' + app.permissions.length) : '';
+
+				builder.push('<div class="{0}-item{1}">'.format(cls, on ? ' ' + cls + '-on' : ''));
+				builder.push('<button type="button" class="{0}-app" role="switch" aria-checked="{1}" data-id="{2}" data-key="_{2}"><span class="{0}-icon" style="background-color:{3}"><i class="{4}"></i></span><span class="{0}-name">{5}</span><span class="{0}-count">{6}</span><span class="{0}-switch"></span></button>'.format(cls, on, app.id, (app.color || '#A0A0A0').encode(), (app.icon || 'ti ti-rocket').encode(), app.name.encode(), sub));
+
+				if (on) {
+					builder.push('<div class="{0}-perms">'.format(cls));
+					if (app.permissions.length) {
+						for (var m of app.permissions)
+							builder.push('<button type="button" class="{0}-perm" aria-pressed="{1}" data-id="{2}" data-key="{2}"><i class="ti ti-check"></i>{3}</button>'.format(cls, value.includes(m.id), m.id.encode(), m.name.encode()));
+						if (app.permissions.length > 1)
+							builder.push('<span class="{0}-bulks"><button type="button" class="{0}-bulk" data-type="all" data-id="{1}" data-key="all{1}">{2}</button><button type="button" class="{0}-bulk" data-type="none" data-id="{1}" data-key="none{1}">{3}</button></span>'.format(cls, app.id, config.all.encode(), config.none.encode()));
+					} else
+						builder.push('<span class="{0}-noperms">{1}</span>'.format(cls, config.noperms.encode()));
+					builder.push('</div>');
+				}
+
+				builder.push('</div>');
+			}
+
+			if (!builder.length)
+				builder.push('<div class="{0}-empty">{1}</div>'.format(cls, config.empty.encode()));
+
+			list.html(builder.join(''));
+			self.find(cls2 + '-summary').text(config.summary.replace('#', count).replace('#', apps.length));
+
+			if (focusid) {
+				var el = list.find('[data-key="' + focusid + '"]');
+				el.length && el[0].focus();
 			}
 		};
 
-		self.setter = function(value, path, type) {
-			setTimeout(rebind, 100);
+		self.setter = function() {
+			self.render();
 		};
 
 	});

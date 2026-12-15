@@ -1,22 +1,16 @@
 <style>
-	.~PATH~ .headline { margin: 19px; font-size: 15px; font-weight: 500; color: gray; }
-	.~PATH~ .wrapper { max-width: 800px; margin: 0 auto; }
-	.~PATH~ figure { position: relative; display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 30px; background-color: var(--bgcolor); border-radius: var(--radius); padding: 50px 30px; }
-	.~PATH~ figure .number { position: relative; font-size: 42px; line-height: 42px; }
-	.~PATH~ figure .title { font-size: 14px; margin-bottom: 8px; }
-	.~PATH~ figure .number .badge { position: absolute; top: 2px; right: -15px; padding: 0; width: 12px; height: 12px; }
-	.~PATH~ figure .icon { position: absolute; right: 30px; top: 50%; transform: translate(0, -50%); margin-bottom: 5px; padding-bottom: 5px; }
-	.~PATH~ figure .icon i { font-size: 40px; opacity: .1; }
-	.~PATH~ figure.small .icon { right: 15px; }
-	.~PATH~ figure.small { padding: 25px 30px; }
+	.~PATH~ .wrapper { max-width: 1100px; margin: 0 auto; }
+	.~PATH~ .cells { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap, 15px); margin-bottom: var(--gap, 15px); }
+	.~PATH~ .cells.wide { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+	.~PATH~ .side { display: flex; flex-direction: column; gap: var(--gap, 15px); }
+	.~PATH~ .info { display: flex; flex-wrap: wrap; gap: 5px 20px; font-size: 12px; color: #777; margin-bottom: var(--gap, 15px); }
+	.~PATH~ .info i { margin-right: 5px; }
+	.~PATH~ .info b { color: #000; font-weight: 600; }
+	.ui-dark .~PATH~ .info { color: #999; }
+	.ui-dark .~PATH~ .info b { color: #FFF; }
 
-	.jc-xs .~PATH~ figure { padding: 15px; }
-	.jc-xs .~PATH~ figure .number { font-size: 30px; line-height: 30px; }
-	.jc-xs .~PATH~ figure .title { font-size: 12px; }
-	.jc-xs .~PATH~ figure .badge { right: -12px; width: 10px; height: 10px; }
-	.jc-xs .~PATH~ figure .icon i { font-size: 30px; }
-	.jc-xs .~PATH~ figure .icon { top: 60%; transform: translate(0, -50%); }
-	.jc-xs .~PATH~ .grid-xs-2 figure:first-child { grid-column: 1 / 3; }
+	.jc-sm .~PATH~ .cells { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.jc-sm .~PATH~ .cells.wide, .jc-xs .~PATH~ .cells, .jc-xs .~PATH~ .cells.wide { grid-template-columns: minmax(0, 1fr); }
 </style>
 
 <ui-plugin class="~PATH~">
@@ -25,89 +19,43 @@
 		<label><i class="ti ti-dashboard"></i>@(Dashboard)</label>
 	</header>
 
-	<ui-component name="viewbox" path="common.page" config="parent:auto;margin:50;centered:1;scrollbarshadow:1" class="invisible">
+	<ui-component name="viewbox" path="common.page" config="parent:auto;margin:50;scrollbarshadow:1" class="invisible">
 		<div class="padding">
+			<div class="wrapper">
 
-			<ui-bind path="?" config="template">
-				<script type="text/html">
-					<div class="wrapper">
-
-						<div class="m left fs12">
-							<div class="pull-right"><i class="ti ti-users mr5"></i>@(Open:) <b>{{ value.sessions | pluralize('@(# sessions,# session,# sessions,# sessions)') }}</b></div>
-							<div><i class="ti ti-microchip mr5"></i>@(Used memory) <b>{{ value.memory }} MB</b></div>
+				<ui-bind path="?.info" config="template" class="block">
+					<script type="text/html">
+						<div class="info">
+							<div><i class="ti ti-users"></i>@(Open sessions): <b>{{ value.sessions }}</b></div>
+							<div><i class="ti ti-database"></i>@(Registered users): <b>{{ value.users }}</b></div>
+							<div><i class="ti ti-sync"></i>@(Subscribers): <b>{{ value.clients }}</b></div>
+							<div><i class="ti ti-microchip"></i>@(Used memory): <b>{{ value.memory }} MB</b></div>
 						</div>
+					</script>
+				</ui-bind>
 
-						<div class="grid-4 grid-xs-2">
-							<figure style="background-color:#def0c8;border:4px solid #c8e4c1">
-								<div class="icon"><i class="ti ti-users"></i></div>
-								<div class="title">@(<b>Online</b> users)</div>
-								<div class="number">{{ value.online }}<div class="badge badge-green"></div></div>
-							</figure>
-							<figure style="background-color:#FDE3E1">
-								<div class="icon"><i class="ti ti-database"></i></div>
-								<div class="title">@(Registered users)</b></div>
-								<div class="number">{{ value.users }}</div>
-							</figure>
-							<figure style="background-color:#ece7ff">
-								<div class="icon"><i class="ti ti-envelope"></i></div>
-								<div class="title">@(Open feedback)</div>
-								<div class="number">{{ value.feedback }}</div>
-							</figure>
-							<figure style="background-color:#F0F0F0">
-								<div class="icon"><i class="ti ti-sync"></i></div>
-								<div class="title">@(Subscribers)</div>
-								<div class="number">{{ value.clients }}</div>
-							</figure>
-						</div>
+				<div class="cells">
+					<ui-component name="statbox" path="?.online" config="icon:ti ti-users">@(Online users)</ui-component>
+					<ui-component name="statbox" path="?.peak" config="icon:ti ti-chart-line;period:@(vs yesterday)">@(Peak today)</ui-component>
+					<ui-component name="statbox" path="?.active" config="icon:ti ti-user-check;period:@(of registered users)">@(Active in 30 days)</ui-component>
+					<ui-component name="statbox" path="?.feedback" config="icon:ti ti-envelope">@(Open feedback)</ui-component>
+				</div>
 
-						<div class="caption left m">
-							<label><i class="ti ti-clock"></i>@(Today statistics)</label>
-						</div>
+				<div class="cells wide">
+					<ui-component name="timechart" path="?.chart" config="type:area;height:240;dates:date">@(Online users in the last 30 days)</ui-component>
+					<ui-component name="sharechart" path="?.devices" config="caption:@(sessions);size:150;thickness:20">@(Devices of open sessions)</ui-component>
+				</div>
 
-						<div class="grid-3 grid-xs-2">
-							<figure class="small" style="background-color:#dde9f4">
-								<div class="icon"><i class="ti ti-account"></i></div>
-								<div class="title">@(Max. logged users)</div>
-								<div class="number">{{ value.today.maxlogged }}</div>
-							</figure>
-							<figure class="small" style="background-color:#dde9f4">
-								<div class="icon"><i class="ti ti-desktop"></i></div>
-								<div class="title">@(Desktop computers)</div>
-								<div class="number">{{ value.today.desktop }}</div>
-							</figure>
-							<figure class="small" style="background-color:#dde9f4">
-								<div class="icon"><i class="ti ti-mobile"></i></div>
-								<div class="title">@(Mobile devices)</div>
-								<div class="number">{{ value.today.mobile }}</div>
-							</figure>
-						</div>
-
-						<div class="caption left m">
-							<label><i class="ti ti-calendar"></i>@(Total statistics)</label>
-						</div>
-
-						<div class="grid-3 grid-xs-2">
-							<figure class="small" style="background-color:#fdeddc">
-								<div class="icon"><i class="ti ti-account"></i></div>
-								<div class="title">@(Max. logged users)</div>
-								<div class="number">{{ value.total.maxlogged }}</div>
-							</figure>
-							<figure class="small" style="background-color:#fdeddc">
-								<div class="icon"><i class="ti ti-desktop"></i></div>
-								<div class="title">@(Desktop computers)</div>
-								<div class="number">{{ value.total.desktop }}</div>
-							</figure>
-							<figure class="small" style="background-color:#fdeddc">
-								<div class="icon"><i class="ti ti-mobile"></i></div>
-								<div class="title">@(Mobile devices)</div>
-								<div class="number">{{ value.total.mobile }}</div>
-							</figure>
-						</div>
-
+				<div class="cells wide">
+					<ui-component name="rankchart" path="?.apps" config="limit:5;more:@(Show all);less:@(Show less);columns:@(App)|@(Opened)">@(Most opened apps)</ui-component>
+					<div class="side">
+						<ui-component name="statbox" path="?.record" config="icon:ti ti-trophy;size:small">@(Highest peak)</ui-component>
+						<ui-component name="statbox" path="?.desktop" config="icon:ti ti-desktop;size:small;period:@(vs yesterday)">@(Desktop computers today)</ui-component>
+						<ui-component name="statbox" path="?.mobile" config="icon:ti ti-mobile;size:small;period:@(vs yesterday)">@(Mobile devices today)</ui-component>
 					</div>
-				</script>
-			</ui-bind>
+				</div>
 
+			</div>
 		</div>
 	</ui-component>
 
@@ -121,7 +69,46 @@
 		};
 
 		exports.refresh = function() {
-			exports.tapi('Dashboard|stats', '');
+			exports.tapi('Dashboard|stats ERROR', function(response) {
+
+				var days = response.days;
+				var yesterday = days[days.length - 2];
+				var labels = [];
+				var peak = [];
+				var desktop = [];
+				var mobile = [];
+
+				for (var m of days) {
+					labels.push(m.date);
+					peak.push(m.maxlogged);
+					desktop.push(m.desktop);
+					mobile.push(m.mobile);
+				}
+
+				var devices = [];
+				for (var m of response.devices)
+					devices.push(m.device === 'mobile' ? { name: '@(Mobile devices)', value: m.count, color: '#1BAF7A' } : { name: '@(Desktop computers)', value: m.count, color: '#EB6834' });
+
+				var apps = [];
+				for (var m of response.apps)
+					apps.push({ id: m.id, name: m.name, icon: m.icon || 'ti ti-rocket', value: m.logged });
+
+				var model = {};
+				model.info = { sessions: response.sessions, users: response.users, clients: response.clients, memory: response.memory };
+				model.online = response.online;
+				model.peak = { value: response.today.maxlogged, previous: yesterday.maxlogged, trend: peak.slice(-14) };
+				model.active = { value: response.active, target: response.users };
+				model.feedback = response.feedback;
+				model.chart = { labels: labels, series: [{ name: '@(Online users)', data: peak }, { name: '@(Desktop computers)', data: desktop, color: '#EB6834' }, { name: '@(Mobile devices)', data: mobile, color: '#1BAF7A' }] };
+				model.devices = devices;
+				model.apps = apps;
+				model.record = response.total.maxlogged;
+				model.desktop = { value: response.today.desktop, previous: yesterday.desktop };
+				model.mobile = { value: response.today.mobile, previous: yesterday.mobile };
+
+				for (var key in model)
+					exports.set(key, model[key]);
+			});
 		};
 
 		ON('service', function() {

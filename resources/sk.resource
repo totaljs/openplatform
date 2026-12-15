@@ -295,3 +295,27 @@ Ty9z5oo      : Dvojfaktorové overenie
 T1ehwh0f     : Prihlásenie je možné dokončiť overovacím kódom nižšie.
 Te1zg8v      : Ak nešlo o vlastný pokus o prihlásenie, tento e-mail je možné ignorovať.
 T12st        : 2FA
+T15i86i3     : Odberatelia
+T1wt280r     : Používatelia online
+T15xijfj     : oproti včerajšku
+T12rd1pc     : Maximum dnes
+Ts7a5n7      : z registrovaných používateľov
+Tt8qoah      : Aktívni za 30 dní
+T1vccwlx     : Používatelia online za posledných 30 dní
+Tn8jqfx      : relácií
+T1cji78t     : Zariadenia otvorených relácií
+T1ugxx5q     : Zobraziť všetko
+Tp4ukc       : Zobraziť menej
+T135zxc9     : Otvorenia
+Ttvm2to      : Najčastejšie otvárané aplikácie
+Tk234e3      : Najvyššie maximum
+Tj0dy2d      : Stolové počítače dnes
+Tr36e00      : Mobilné zariadenia dnes
+T1evwh7x     : Aplikácie a oprávnenia
+Tggh3ek      : Členovia skupiny môžu otvárať zapnuté aplikácie. Oprávnenia sa posielajú aplikácii.
+Tes555x      : Hľadaj aplikácie a oprávnenia
+T1ev5        : Všetky
+T1g5zs       : Žiadne
+Tz585pv      : Nenašli sa žiadne aplikácie
+Tf8ho1l      : Aplikácia nemá žiadne oprávnenia
+Tu1lrej      : # z # aplikácií

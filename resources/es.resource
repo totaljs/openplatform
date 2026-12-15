@@ -304,3 +304,27 @@ Ty9z5oo   : Verificación en dos pasos
 T1ehwh0f  : Usa el siguiente código de verificación para completar el inicio de sesión.
 Te1zg8v   : Si no has intentado iniciar sesión, puedes ignorar este correo electrónico.
 T12st     : 2FA
+T15i86i3     : Suscriptores
+T1wt280r     : Usuarios conectados
+T15xijfj     : frente a ayer
+T12rd1pc     : Máximo de hoy
+Ts7a5n7      : de los usuarios registrados
+Tt8qoah      : Activos en 30 días
+T1vccwlx     : Usuarios conectados en los últimos 30 días
+Tn8jqfx      : sesiones
+T1cji78t     : Dispositivos de las sesiones abiertas
+T1ugxx5q     : Ver todo
+Tp4ukc       : Ver menos
+T135zxc9     : Aperturas
+Ttvm2to      : Apps más abiertas
+Tk234e3      : Máximo histórico
+Tj0dy2d      : Ordenadores hoy
+Tr36e00      : Dispositivos móviles hoy
+T1evwh7x     : Apps y permisos
+Tggh3ek      : Los miembros del grupo pueden abrir las apps activadas. Los permisos se envían a la app.
+Tes555x      : Busca apps y permisos
+T1ev5        : Todos
+T1g5zs       : Ninguno
+Tz585pv      : No se han encontrado apps
+Tf8ho1l      : La app no tiene permisos
+Tu1lrej      : # de # apps

@@ -295,3 +295,27 @@ Ty9z5oo      : Authentification à deux facteurs
 T1ehwh0f     : Le code de vérification ci-dessous permet de terminer la connexion.
 Te1zg8v      : En l'absence de tentative de connexion, ce courriel peut être ignoré.
 T12st        : 2FA
+T15i86i3     : Abonnés
+T1wt280r     : Utilisateurs en ligne
+T15xijfj     : par rapport à hier
+T12rd1pc     : Pic du jour
+Ts7a5n7      : des utilisateurs inscrits
+Tt8qoah      : Actifs sur 30 jours
+T1vccwlx     : Utilisateurs en ligne ces 30 derniers jours
+Tn8jqfx      : sessions
+T1cji78t     : Appareils des sessions ouvertes
+T1ugxx5q     : Tout afficher
+Tp4ukc       : Afficher moins
+T135zxc9     : Ouvertures
+Ttvm2to      : Applications les plus ouvertes
+Tk234e3      : Pic record
+Tj0dy2d      : Ordinateurs de bureau aujourd’hui
+Tr36e00      : Appareils mobiles aujourd’hui
+T1evwh7x     : Applications et autorisations
+Tggh3ek      : Les membres du groupe peuvent ouvrir les applications activées. Les autorisations sont envoyées à l’application.
+Tes555x      : Cherche des applications et des autorisations
+T1ev5        : Toutes
+T1g5zs       : Aucune
+Tz585pv      : Aucune application trouvée
+Tf8ho1l      : L’application n’a pas d’autorisations
+Tu1lrej      : # sur # applications
