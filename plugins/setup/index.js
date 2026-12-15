@@ -3,7 +3,7 @@ exports.install = function() {
 };
 
 ON('ready', function() {
-	COMPONENTATOR('uisetup', 'exec,intranetcss,navlayout,importer,page,box,input,datagrid,loading,approve,notify,errorhandler,aselected,localize,locale,validate,directory,iconpicker,colorpalette,edit,viewbox,preview,choose,selection,colorselector,menu,clipboard,miniform,message,datepicker,uibuilder,prompt,uistudio,statbox,timechart,sharechart,rankchart', true);
+	COMPONENTATOR('uisetup', 'exec,intranetcss,navlayout,importer,page,box,input,datagrid,loading,approve,notify,errorhandler,aselected,locale,validate,directory,iconpicker,colorpalette,edit,viewbox,preview,menu,clipboard,miniform,message,datepicker,prompt,statbox,timechart,sharechart,rankchart,accesslist', true);
 });
 
 function setup($) {
