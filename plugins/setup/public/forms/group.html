@@ -52,7 +52,14 @@
 
 	PLUGIN(function(exports) {
 
+		// The page that opened the form, the clicks inside the form change "exports.caller"
+		let caller;
+
 		exports.reload = function(com) {
+
+			if (!caller)
+				caller = exports.caller;
+
 			var model = exports.model;
 			var id = model ? model.id : null;
 			com.reconfigure({ title: id ? '@(Update group)' : '@(Create group)' });
@@ -62,7 +69,7 @@
 			var model = exports.form;
 			exports.tapi((model.id ? ('Groups|update') : 'Groups|create') + ' @showloading', model, ERROR(function() {
 				hide();
-				exports.caller && exports.caller.exec('refresh');
+				caller && caller.exec('refresh');
 			}));
 		};
 
