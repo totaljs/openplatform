@@ -327,3 +327,25 @@ T1z3         : Activée
 T1p3j        : Désactivée
 Tdvkxt6      : des sessions ouvertes
 T157dmj3     : Système
+Tfq8z59      : Importer des utilisateurs
+T7kzykg      : Envoie un fichier CSV avec les colonnes
+T22mv        : et
+Tz1by3b      : Seuls le nom et l'e-mail sont obligatoires. Sépare plusieurs groupes par un point-virgule.
+Tvyu02m      : Choisis un fichier CSV
+T1t53j5d     : ou dépose-le ici
+Tljwnsr      : Télécharger un fichier d'exemple
+Txs5j51      : Ajouter tous les utilisateurs à ces groupes
+T1azskvo     : Envoyer un e-mail de bienvenue
+T1gyv631     : Prêts à importer
+T3qpsui      : Avec des erreurs, non importés
+T1410q0      : Erreur
+T1axoqr      : Prêt
+T2qome0      : Le fichier doit avoir les colonnes name et email sur la première ligne.
+Tcc2qy       : Le fichier n'a aucun utilisateur.
+Tcgelm       : Le fichier peut contenir 1000 utilisateurs au maximum
+T1gmfmks     : Utilisateurs importés
+T1idg7yq     : Saisis un nom
+T1y1nc1j     : L'adresse e-mail n'est pas valide
+Tgc9g8o      : L'adresse e-mail est répétée dans le fichier
+T4zm0em      : Langue inconnue
+Th4or2h      : Groupe inconnu

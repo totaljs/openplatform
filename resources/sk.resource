@@ -327,3 +327,25 @@ T1z3         : Zapnutá
 T1p3j        : Vypnutá
 Tdvkxt6      : z otvorených relácií
 T157dmj3     : Systém
+Tfq8z59      : Importovať používateľov
+T7kzykg      : Nahraj súbor CSV so stĺpcami
+T22mv        : a
+Tz1by3b      : Povinné sú len meno a e-mail. Viac skupín oddeľ bodkočiarkou.
+Tvyu02m      : Vyber súbor CSV
+T1t53j5d     : alebo ho sem pretiahni
+Tljwnsr      : Stiahnuť vzorový súbor
+Txs5j51      : Pridať všetkých používateľov do týchto skupín
+T1azskvo     : Poslať uvítací e-mail
+T1gyv631     : Pripravené na import
+T3qpsui      : S chybami, neimportujú sa
+T1410q0      : Chyba
+T1axoqr      : Pripravené
+T2qome0      : Súbor potrebuje v prvom riadku stĺpce name a email.
+Tcc2qy       : Súbor neobsahuje žiadnych používateľov.
+Tcgelm       : Súbor môže mať najviac 1000 používateľov
+T1gmfmks     : Importovaní používatelia
+T1idg7yq     : Zadaj meno
+T1y1nc1j     : E-mailová adresa nie je platná
+Tgc9g8o      : E-mailová adresa sa v súbore opakuje
+T4zm0em      : Neznámy jazyk
+Th4or2h      : Neznáma skupina

@@ -327,3 +327,25 @@ T1z3         : On
 T1p3j        : Off
 Tdvkxt6      : of open sessions
 T157dmj3     : System
+Tfq8z59      : Import users
+T7kzykg      : Upload a CSV file with the columns
+T22mv        : and
+Tz1by3b      : Only the name and the e-mail are required. Separate several groups with a semicolon.
+Tvyu02m      : Choose a CSV file
+T1t53j5d     : or drop it here
+Tljwnsr      : Download a sample file
+Txs5j51      : Add every user to these groups
+T1azskvo     : Send a welcome e-mail
+T1gyv631     : Ready to import
+T3qpsui      : With errors, not imported
+T1410q0      : Error
+T1axoqr      : Ready
+T2qome0      : The file needs the columns name and email in the first line.
+Tcc2qy       : The file has no users.
+Tcgelm       : The file can have 1000 users at most
+T1gmfmks     : Imported users
+T1idg7yq     : Enter a name
+T1y1nc1j     : The e-mail address is not valid
+Tgc9g8o      : The e-mail address is repeated in the file
+T4zm0em      : Unknown language
+Th4or2h      : Unknown group

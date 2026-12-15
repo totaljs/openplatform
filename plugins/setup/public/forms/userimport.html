@@ -1,0 +1,329 @@
+<style>
+	.~PATH~ .hint { font-size: 12px; color: #777; margin-bottom: 10px; line-height: 1.5; }
+	.~PATH~ .hint code { font-size: 11px; padding: 1px 4px; border-radius: 3px; background-color: rgba(0,0,0,.05); }
+	.~PATH~ .drop { position: relative; display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px dashed #C8C8C8; border-radius: var(--radius, 5px); background-color: #FAFAFA; cursor: pointer; }
+	.~PATH~ .drop:hover, .~PATH~ .drop.over { border-color: var(--color); background-color: rgba(var(--rgb), .05); }
+	.~PATH~ .drop:focus-within { border-color: var(--color); box-shadow: 0 0 0 2px rgba(var(--rgb), .15); }
+	.~PATH~ .drop > i { font-size: 22px; color: var(--color); }
+	.~PATH~ .drop b { display: block; font-size: 13px; }
+	.~PATH~ .drop span { font-size: 12px; color: #777; }
+	.~PATH~ .drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+	.~PATH~ .sample { margin-top: 6px; font-size: 12px; }
+	.~PATH~ .sample button { border: 0; padding: 0; background: none; font: inherit; color: var(--color); cursor: pointer; }
+	.~PATH~ .sample button:hover { text-decoration: underline; }
+	.~PATH~ .sample button:focus-visible { outline: 2px solid var(--color); outline-offset: 2px; }
+	.~PATH~ .summary { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 8px; font-size: 13px; }
+	.~PATH~ .summary i { margin-right: 4px; }
+	.~PATH~ .table { max-height: 320px; overflow: auto; border: 1px solid #E0E0E0; border-radius: var(--radius, 5px); }
+	.~PATH~ table { width: 100%; border-collapse: collapse; font-size: 12px; }
+	.~PATH~ th { position: sticky; top: 0; padding: 7px 10px; background-color: #F6F6F6; text-align: left; font-weight: 600; color: #555; border-bottom: 1px solid #E0E0E0; }
+	.~PATH~ td { padding: 7px 10px; border-top: 1px solid #F0F0F0; vertical-align: top; }
+	.~PATH~ tr:first-child td { border-top: 0; }
+	.~PATH~ td.num { width: 30px; color: #999; font-variant-numeric: tabular-nums; }
+	.~PATH~ td.state { width: 24px; }
+	.~PATH~ .ok { color: #1E8E3E; }
+	.~PATH~ .bad { color: #C62828; }
+	.~PATH~ tr.error td { background-color: #FFF5F5; }
+	.~PATH~ .reason { display: block; margin-top: 2px; color: #C62828; }
+	.~PATH~ .tag { display: inline-block; margin: 0 4px 2px 0; padding: 0 6px; border-radius: 3px; background-color: rgba(0,0,0,.06); }
+	.~PATH~ .problem { padding: 10px 12px; border: 1px solid #F3C4C4; border-radius: var(--radius, 5px); background-color: #FFF5F5; color: #C62828; font-size: 13px; }
+
+	.ui-dark .~PATH~ .hint, .ui-dark .~PATH~ .drop span { color: #999; }
+	.ui-dark .~PATH~ .hint code, .ui-dark .~PATH~ .tag { background-color: rgba(255,255,255,.08); }
+	.ui-dark .~PATH~ .drop { background-color: #222; border-color: #505050; }
+	.ui-dark .~PATH~ .table { border-color: #404040; }
+	.ui-dark .~PATH~ th { background-color: #2A2A2A; color: #BBB; border-color: #404040; }
+	.ui-dark .~PATH~ td { border-color: #333; color: #E0E0E0; }
+	.ui-dark .~PATH~ .drop b { color: #E0E0E0; }
+	.ui-dark .~PATH~ .ok { color: #5BC27A; }
+	.ui-dark .~PATH~ .bad, .ui-dark .~PATH~ .reason { color: #F28B82; }
+	.ui-dark .~PATH~ tr.error td { background-color: rgba(242,139,130,.08); }
+	.ui-dark .~PATH~ .problem { background-color: rgba(242,139,130,.08); border-color: rgba(242,139,130,.4); color: #F28B82; }
+</style>
+
+<ui-component name="box" path="common.form" config="if:~PATH~;icon:ti ti-file-import;title:@(Import users);autofocus:true;reload:?/reload;scrollbar:1;submit:?/submit;width:800;scrollbarshadow:1" class="hidden ~PATH~" plugin="~PATH~">
+
+	<div class="padding">
+
+		<div class="hint">@(Upload a CSV file with the columns) <code>name</code>, <code>email</code>, <code>groups</code> @(and) <code>language</code>. @(Only the name and the e-mail are required. Separate several groups with a semicolon.)</div>
+
+		<div class="m">
+			<label class="drop">
+				<i class="ti ti-file-import" aria-hidden="true"></i>
+				<div>
+					<ui-bind path="?.filename" config="template" class="block">
+						<script type="text/html">
+							{{ if value }}
+							<b>{{ value }}</b>
+							{{ else }}
+							<b>@(Choose a CSV file)</b>
+							<span>@(or drop it here)</span>
+							{{ fi }}
+						</script>
+					</ui-bind>
+				</div>
+				<input type="file" accept=".csv,text/csv,text/plain" aria-label="@(Choose a CSV file)" />
+			</label>
+			<div class="sample"><button type="button" class="exec" data-exec="?/sample"><i class="ti ti-download mr5"></i>@(Download a sample file)</button></div>
+		</div>
+
+		<div class="grid-2">
+			<div class="m">
+				<ui-component name="input" path="?.groups" config="multiple:1;dirsource:%groups;placeholder:@(Choose groups)" default="[]">@(Add every user to these groups)</ui-component>
+			</div>
+			<div class="m" style="padding-top:22px">
+				<ui-component name="input" path="?.iswelcome" config="type:checkbox">@(Send a welcome e-mail)</ui-component>
+			</div>
+		</div>
+
+		<ui-bind path="?.problem" config="show;text .problem" class="hidden block m">
+			<div class="problem" role="alert"></div>
+		</ui-bind>
+
+		<ui-bind path="?.preview" config="template" class="block">
+			<script type="text/html">
+				{{ if value }}
+				<div class="summary" aria-live="polite">
+					<div class="ok"><i class="ti ti-check-circle"></i>@(Ready to import): <b>{{ value.valid }}</b></div>
+					{{ if value.items.length - value.valid }}
+					<div class="bad"><i class="ti ti-warning"></i>@(With errors, not imported): <b>{{ value.items.length - value.valid }}</b></div>
+					{{ fi }}
+				</div>
+				<div class="table">
+					<table>
+						<thead>
+							<tr><th></th><th></th><th>@(Name)</th><th>@(Email)</th><th>@(Groups)</th><th>@(Language)</th></tr>
+						</thead>
+						<tbody>
+							{{ foreach m in value.items }}
+							<tr{{ if m.error }} class="error"{{ fi }}>
+								<td class="num">{{ m.index + 1 }}</td>
+								<td class="state">{{ if m.error }}<i class="ti ti-warning bad" role="img" aria-label="@(Error)" title="@(Error)"></i>{{ else }}<i class="ti ti-check-circle ok" role="img" aria-label="@(Ready)" title="@(Ready)"></i>{{ fi }}</td>
+								<td>{{ m.name }}{{ if m.error }}<span class="reason">{{ m | userimport_error }}</span>{{ fi }}</td>
+								<td>{{ m.email }}</td>
+								<td>{{ m.groups | userimport_groups }}</td>
+								<td>{{ m.language }}</td>
+							</tr>
+							{{ end }}
+						</tbody>
+					</table>
+				</div>
+				{{ fi }}
+			</script>
+		</ui-bind>
+
+	</div>
+	<nav>
+		<ui-component name="validate" path="?" config="validonly:1;if:value.preview && value.preview.valid > 0">
+			<button name="submit" disabled><i class="ti ti-check-circle"></i>@(IMPORT)</button>
+			<button name="cancel">@(Cancel)</button>
+		</ui-component>
+	</nav>
+</ui-component>
+
+<script>
+
+	Thelpers.userimport_groups = function(val) {
+		var groups = GET('%groups') || EMPTYARRAY;
+		var builder = [];
+		for (var id of (val || EMPTYARRAY)) {
+			var group = groups.findItem('id', id);
+			group && builder.push('<span class="tag">' + String(group.name).encode() + '</span>');
+		}
+		return builder.join('');
+	};
+
+	Thelpers.userimport_error = function(item) {
+		var ERRORS = { name: '@(Enter a name)', email: '@(The e-mail address is not valid)', repeated: '@(The e-mail address is repeated in the file)', used: '@(E-mail address is already used)', language: '@(Unknown language)', group: '@(Unknown group)' };
+		var text = ERRORS[item.error] || item.error;
+		return (item.detail ? (text + ': ' + item.detail) : text).encode();
+	};
+
+	PLUGIN(function(exports) {
+
+		var rows = null;
+		var caller;
+		var bound = false;
+
+		// Columns of the file: English names and a few usual variants
+		var COLUMNS = { name: 'name', fullname: 'name', 'full name': 'name', email: 'email', 'e-mail': 'email', mail: 'email', groups: 'groups', group: 'groups', language: 'language', lang: 'language' };
+
+		var parse = function(text) {
+
+			text = text.replace(/^﻿/, '');
+
+			var first = text.substring(0, text.indexOf('\n') === -1 ? text.length : text.indexOf('\n'));
+			var delimiter = ',';
+			var max = 0;
+
+			for (var c of [',', ';', '\t']) {
+				var count = first.split(c).length;
+				if (count > max) {
+					max = count;
+					delimiter = c;
+				}
+			}
+
+			var lines = [];
+			var row = [];
+			var cell = '';
+			var quoted = false;
+
+			for (var i = 0; i < text.length; i++) {
+				var ch = text[i];
+				if (quoted) {
+					if (ch === '"') {
+						if (text[i + 1] === '"') {
+							cell += '"';
+							i++;
+						} else
+							quoted = false;
+					} else
+						cell += ch;
+				} else if (ch === '"')
+					quoted = true;
+				else if (ch === delimiter) {
+					row.push(cell);
+					cell = '';
+				} else if (ch === '\n' || ch === '\r') {
+					if (ch === '\r' && text[i + 1] === '\n')
+						i++;
+					row.push(cell);
+					lines.push(row);
+					row = [];
+					cell = '';
+				} else
+					cell += ch;
+			}
+
+			if (cell || row.length) {
+				row.push(cell);
+				lines.push(row);
+			}
+
+			lines = lines.filter(function(line) {
+				return line.join('').trim();
+			});
+
+			if (!lines.length)
+				return null;
+
+			var map = [];
+			for (var name of lines[0])
+				map.push(COLUMNS[name.trim().toLowerCase()] || '');
+
+			if (!map.includes('name') || !map.includes('email'))
+				return null;
+
+			var users = [];
+
+			for (var i = 1; i < lines.length; i++) {
+				var user = {};
+				for (var j = 0; j < map.length; j++) {
+					if (map[j])
+						user[map[j]] = (lines[i][j] || '').trim();
+				}
+				users.push(user);
+			}
+
+			return users;
+		};
+
+		// The box moves its content when it opens, so the events are bound to its final element once
+		var bind = function() {
+
+			exports.element.on('change', 'input[type="file"]', function() {
+				exports.read(this.files[0]);
+			});
+
+			exports.element.on('dragover', '.drop', function(e) {
+				e.preventDefault();
+				$(this).aclass('over');
+			});
+
+			exports.element.on('dragleave drop', '.drop', function(e) {
+				$(this).rclass('over');
+				if (e.type === 'drop') {
+					e.preventDefault();
+					exports.read(e.originalEvent.dataTransfer.files[0]);
+				}
+			});
+		};
+
+		exports.reload = function() {
+			if (!caller)
+				caller = exports.caller;
+			if (!bound) {
+				bound = true;
+				bind();
+			}
+			rows = null;
+			exports.element.find('input[type="file"]').val('');
+		};
+
+		exports.preview = function() {
+
+			var model = exports.form;
+
+			if (!rows)
+				return;
+
+			exports.tapi('Users|import ERROR @showloading', { users: rows, groups: model.groups, iswelcome: model.iswelcome, test: true }, function(response) {
+				exports.set('preview @hideloading', response);
+			});
+		};
+
+		exports.read = function(file) {
+
+			if (!file)
+				return;
+
+			exports.set('filename', file.name);
+			exports.set('problem', '');
+			exports.set('preview', null);
+			rows = null;
+
+			var reader = new FileReader();
+			reader.onload = function() {
+				var users = parse(reader.result || '');
+				if (!users)
+					exports.set('problem', '@(The file needs the columns name and email in the first line.)');
+				else if (!users.length)
+					exports.set('problem', '@(The file has no users.)');
+				else if (users.length > 1000)
+					exports.set('problem', '@(The file can have 1000 users at most)');
+				else {
+					rows = users;
+					exports.preview();
+				}
+			};
+			reader.readAsText(file);
+		};
+
+		exports.sample = function() {
+			var csv = 'name,email,groups,language\nJohn Smith,john.smith@example.com,Sales,en\nAna García,ana.garcia@example.com,Sales;Support,es\n';
+			var a = document.createElement('a');
+			a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+			a.download = 'users.csv';
+			document.body.appendChild(a);
+			a.click();
+			setTimeout(function() {
+				URL.revokeObjectURL(a.href);
+				a.remove();
+			}, 1000);
+		};
+
+		exports.submit = function(hide) {
+			var model = exports.form;
+			exports.tapi('Users|import @showloading', { users: rows, groups: model.groups, iswelcome: model.iswelcome }, ERROR(function(response) {
+				hide();
+				EXEC('-notify/success', '@(Imported users): ' + response.value);
+				caller && caller.exec('refresh');
+			}));
+		};
+
+		exports.watch('groups', exports.preview);
+
+	});
+
+</script>
