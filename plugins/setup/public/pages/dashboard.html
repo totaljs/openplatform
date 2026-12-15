@@ -28,7 +28,7 @@
 						<div class="info">
 							<div><i class="ti ti-users"></i>@(Open sessions): <b>{{ value.sessions }}</b></div>
 							<div><i class="ti ti-database"></i>@(Registered users): <b>{{ value.users }}</b></div>
-							{{ if value.sync }}
+							{{ if value && value.sync }}
 							<div><i class="ti ti-sync"></i>@(Synced apps): <b>{{ value.clients }}</b></div>
 							{{ fi }}
 							<div><i class="ti ti-microchip"></i>@(Used memory): <b>{{ value.memory }} MB</b></div>

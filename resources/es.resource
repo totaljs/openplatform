@@ -333,3 +333,6 @@ T10ylh5b     : Cualquier color
 T19579       : Copiar
 T12tic5v     : Colores usados
 Tbl5jco      : Apps sincronizadas
+Twc6ft0      : Acceso
+T1z3         : Activada
+T1p3j        : Desactivada

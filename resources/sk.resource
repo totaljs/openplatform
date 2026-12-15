@@ -324,3 +324,6 @@ T10ylh5b     : Ľubovoľná farba
 T19579       : Kopírovať
 T12tic5v     : Použité farby
 Tbl5jco      : Synchronizované aplikácie
+Twc6ft0      : Prístup
+T1z3         : Zapnutá
+T1p3j        : Vypnutá

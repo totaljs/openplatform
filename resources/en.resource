@@ -324,3 +324,6 @@ T10ylh5b     : Any color
 T19579       : Copy
 T12tic5v     : Used colors
 Tbl5jco      : Synced apps
+Twc6ft0      : Access
+T1z3         : On
+T1p3j        : Off
