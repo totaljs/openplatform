@@ -71,10 +71,8 @@
 			<div class="m">
 				<ui-component name="input" path="?.groups" config="multiple:1;dirsource:%groups;placeholder:@(Choose groups)" default="[]">@(Add every user to these groups)</ui-component>
 			</div>
-			<div class="m" style="padding-top:22px">
-				<ui-component name="input" path="?.iswelcome" config="type:checkbox">@(Send a welcome e-mail)</ui-component>
-			</div>
 		</div>
+		<ui-component name="input" path="?.iswelcome" config="type:checkbox" class="m">@(Send a welcome e-mail)</ui-component>
 
 		<ui-bind path="?.problem" config="show;text .problem" class="hidden block m">
 			<div class="problem" role="alert"></div>
