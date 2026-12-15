@@ -10,8 +10,8 @@
 	.ui-grouppermissions-list { border: 1px solid #E0E0E0; border-radius: var(--radius, 5px); overflow: hidden; }
 	.ui-grouppermissions-item { border-top: 1px solid #ECECEC; }
 	.ui-grouppermissions-item:first-child { border-top: 0; }
-	.ui-grouppermissions-app { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; margin: 0; padding: 8px 12px; background: none; cursor: pointer; font: inherit; color: inherit; text-align: left; }
-	.ui-grouppermissions-app:hover { background-color: #F8F8F8; }
+	.ui-grouppermissions-app { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; margin: 0; padding: 10px 12px; background: none; cursor: pointer; font: inherit; color: inherit; text-align: left; }
+	.ui-grouppermissions-app:hover .ui-grouppermissions-name { color: #000; }
 	.ui-grouppermissions-icon { width: 26px; height: 26px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; color: #FFF; font-size: 13px; flex-shrink: 0; opacity: .45; transition: opacity .2s; }
 	.ui-grouppermissions-name { flex: 1; font-size: 13px; color: #777; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.ui-grouppermissions-count { font-size: 11px; color: #999; font-variant-numeric: tabular-nums; }
@@ -21,16 +21,20 @@
 	.ui-grouppermissions-on .ui-grouppermissions-name { color: #000; font-weight: 600; }
 	.ui-grouppermissions-on .ui-grouppermissions-switch { background-color: var(--color); }
 	.ui-grouppermissions-on .ui-grouppermissions-switch:after { transform: translateX(14px); }
-	.ui-grouppermissions-perms { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 12px 12px 48px; }
-	.ui-grouppermissions-perm { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; border: 1px solid #DADADA; border-radius: 13px; background-color: #FFF; color: #555; font: inherit; font-size: 12px; cursor: pointer; }
-	.ui-grouppermissions-perm i { display: none; font-size: 10px; }
-	.ui-grouppermissions-perm:hover { border-color: #A0A0A0; }
-	.ui-grouppermissions-perm[aria-pressed="true"] { border-color: var(--color); background-color: rgba(var(--rgb), .1); color: #000; }
-	.ui-grouppermissions-perm[aria-pressed="true"] i { display: inline; color: var(--color); }
-	.ui-grouppermissions-bulks { margin-left: auto; display: inline-flex; gap: 10px; }
+	.ui-grouppermissions-perms { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0 16px; padding: 0 12px 12px 48px; }
+	.ui-grouppermissions-perm { display: flex; align-items: center; gap: 8px; min-width: 0; height: 30px; padding: 0 6px; margin-left: -6px; border: 0; border-radius: var(--radius, 5px); background: none; color: #555; font: inherit; font-size: 12px; text-align: left; cursor: pointer; }
+	.ui-grouppermissions-perm span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.ui-grouppermissions-perm:hover { color: #000; }
+	.ui-grouppermissions-box { flex-shrink: 0; width: 16px; height: 16px; box-sizing: border-box; border: 1px solid #BDBDBD; border-radius: 4px; background-color: #FFF; display: inline-flex; align-items: center; justify-content: center; color: #FFF; font-size: 11px; transition: background-color .15s, border-color .15s; }
+	.ui-grouppermissions-box i { visibility: hidden; }
+	.ui-grouppermissions-perm:hover .ui-grouppermissions-box { border-color: var(--color); }
+	.ui-grouppermissions-perm[aria-pressed="true"] { color: #000; }
+	.ui-grouppermissions-perm[aria-pressed="true"] .ui-grouppermissions-box { background-color: var(--color); border-color: var(--color); }
+	.ui-grouppermissions-perm[aria-pressed="true"] .ui-grouppermissions-box i { visibility: visible; }
+	.ui-grouppermissions-bulks { grid-column: 1 / -1; display: flex; gap: 12px; padding-top: 4px; }
 	.ui-grouppermissions-bulk { border: 0; background: none; padding: 0; font: inherit; font-size: 11px; color: var(--color); cursor: pointer; }
 	.ui-grouppermissions-bulk:hover { text-decoration: underline; }
-	.ui-grouppermissions-noperms { font-size: 12px; color: #999; }
+	.ui-grouppermissions-noperms { grid-column: 1 / -1; font-size: 12px; line-height: 30px; color: #999; }
 	.ui-grouppermissions-empty { padding: 20px; text-align: center; font-size: 12px; color: #999; }
 	.ui-grouppermissions button:focus-visible { outline: 2px solid var(--color); outline-offset: -2px; }
 	.ui-grouppermissions-perm:focus-visible, .ui-grouppermissions-bulk:focus-visible { outline-offset: 2px; }
@@ -39,13 +43,14 @@
 	.ui-dark .ui-grouppermissions-search input { background-color: #222; border-color: #404040; color: #E0E0E0; }
 	.ui-dark .ui-grouppermissions-list { border-color: #404040; }
 	.ui-dark .ui-grouppermissions-item { border-color: #333; }
-	.ui-dark .ui-grouppermissions-app:hover { background-color: #2A2A2A; }
+	.ui-dark .ui-grouppermissions-app:hover .ui-grouppermissions-name { color: #FFF; }
 	.ui-dark .ui-grouppermissions-name { color: #999; }
 	.ui-dark .ui-grouppermissions-on .ui-grouppermissions-name { color: #FFF; }
 	.ui-dark .ui-grouppermissions-switch { background-color: #505050; }
 	.ui-dark .ui-grouppermissions-on .ui-grouppermissions-switch { background-color: var(--color); }
-	.ui-dark .ui-grouppermissions-perm { background-color: #222; border-color: #454545; color: #BBB; }
-	.ui-dark .ui-grouppermissions-perm[aria-pressed="true"] { color: #FFF; background-color: rgba(var(--rgb), .25); }
+	.ui-dark .ui-grouppermissions-perm { color: #AAA; }
+	.ui-dark .ui-grouppermissions-perm:hover, .ui-dark .ui-grouppermissions-perm[aria-pressed="true"] { color: #FFF; }
+	.ui-dark .ui-grouppermissions-box { background-color: #222; border-color: #555; }
 </style>
 
 <ui-component name="box" path="*form" config="if:CLASS;icon:folder;autofocus:true;reload:?/reload;scrollbar:1;submit:?/submit;width:700;scrollbarshadow:1" class="hidden CLASS" plugin="CLASS">
@@ -205,7 +210,7 @@
 					builder.push('<div class="{0}-perms">'.format(cls));
 					if (app.permissions.length) {
 						for (var m of app.permissions)
-							builder.push('<button type="button" class="{0}-perm" aria-pressed="{1}" data-id="{2}" data-key="{2}"><i class="ti ti-check"></i>{3}</button>'.format(cls, value.includes(m.id), m.id.encode(), m.name.encode()));
+							builder.push('<button type="button" class="{0}-perm" aria-pressed="{1}" data-id="{2}" data-key="{2}"><span class="{0}-box"><i class="ti ti-check"></i></span><span>{3}</span></button>'.format(cls, value.includes(m.id), m.id.encode(), m.name.encode()));
 						if (app.permissions.length > 1)
 							builder.push('<span class="{0}-bulks"><button type="button" class="{0}-bulk" data-type="all" data-id="{1}" data-key="all{1}">{2}</button><button type="button" class="{0}-bulk" data-type="none" data-id="{1}" data-key="none{1}">{3}</button></span>'.format(cls, app.id, config.all.encode(), config.none.encode()));
 					} else
