@@ -295,3 +295,57 @@ Ty9z5oo      : Two-factor authentication
 T1ehwh0f     : Use the verification code below to complete your sign-in.
 Te1zg8v      : If you did not attempt to sign in, you can safely ignore this email.
 T12st        : 2FA
+T1wt280r     : Online users
+T15xijfj     : vs yesterday
+T12rd1pc     : Peak today
+Ts7a5n7      : of registered users
+Tt8qoah      : Active in 30 days
+T1vccwlx     : Online users in the last 30 days
+Tn8jqfx      : sessions
+T1cji78t     : Devices of open sessions
+T1ugxx5q     : Show all
+Tp4ukc       : Show less
+T135zxc9     : Opened
+Ttvm2to      : Most opened apps
+Tk234e3      : Highest peak
+T1evwh7x     : Apps and permissions
+Tggh3ek      : Members of the group can open the switched on apps. Permissions are sent to the app.
+Tes555x      : Search apps and permissions
+T1ev5        : All
+T1g5zs       : None
+Tz585pv      : No apps found
+Tf8ho1l      : The app has no permissions
+Tu1lrej      : # of # apps
+T1mqppvp     : Find an icon
+T19k1zin     : No icon has this name.
+T10ylh5b     : Any color
+T19579       : Copy
+T12tic5v     : Used colors
+Tbl5jco      : Synced apps
+Twc6ft0      : Access
+T1z3         : On
+T1p3j        : Off
+Tdvkxt6      : of open sessions
+T157dmj3     : System
+Tfq8z59      : Import users
+T7kzykg      : Upload a CSV file with the columns
+T22mv        : and
+Tz1by3b      : Only the name and the e-mail are required. Separate several groups with a semicolon.
+Tvyu02m      : Choose a CSV file
+T1t53j5d     : or drop it here
+Tljwnsr      : Download a sample file
+Txs5j51      : Add every user to these groups
+T1azskvo     : Send a welcome e-mail
+T1gyv631     : Ready to import
+T3qpsui      : With errors, not imported
+T1410q0      : Error
+T1axoqr      : Ready
+T2qome0      : The file needs the columns name and email in the first line.
+Tcc2qy       : The file has no users.
+Tcgelm       : The file can have 1000 users at most
+T1gmfmks     : Imported users
+T1idg7yq     : Enter a name
+T1y1nc1j     : The e-mail address is not valid
+Tgc9g8o      : The e-mail address is repeated in the file
+T4zm0em      : Unknown language
+Th4or2h      : Unknown group

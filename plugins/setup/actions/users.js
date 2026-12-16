@@ -1,4 +1,5 @@
 NEWSCHEMA('@User', 'language:lower,gender:{male|female},photo,*name,*email:Email,password,darkmode:Number,sounds:Boolean,notifications:Boolean,sa:Boolean,isconfirmed:Boolean,isdisabled:Boolean,isinactive:Boolean,iswelcome:Boolean,is2fa:Boolean,ispassword:Boolean,groups:[UID]');
+NEWSCHEMA('@UserImport', 'name:String(100),email:String(200),groups:String(500),language:String(10)');
 
 NEWACTION('Users|list', {
 	name: 'List of users',
@@ -95,6 +96,128 @@ NEWACTION('Users|create', {
 
 		$.success(model.id);
 		$.audit('@(Created user) ' + model.id, '@(success)');
+	}
+});
+
+NEWACTION('Users|import', {
+	name: 'Import users',
+	route: '+API /setup/',
+	input: '*users:[@UserImport],groups:[UID],iswelcome:Boolean,test:Boolean',
+	action: async function($, model) {
+
+		if (model.users.length > 1000) {
+			$.invalid('@(The file can have 1000 users at most)');
+			return;
+		}
+
+		var groups = await DATA.find('op.tbl_group').fields('id,name').promise($);
+		var users = await DATA.find('op.tbl_user').fields('email').where('isremoved=FALSE').promise($);
+		var languages = Object.keys(Total.resources);
+		var names = {};
+		var used = {};
+		var emails = {};
+		var items = [];
+		var valid = 0;
+
+		for (let m of groups)
+			m.name && (names[m.name.toLowerCase().trim()] = m.id);
+
+		for (let m of users)
+			m.email && (used[m.email.toLowerCase()] = 1);
+
+		// Groups of the form, for every user
+		var common = [];
+		for (let id of (model.groups || EMPTYARRAY)) {
+			if (groups.findItem('id', id))
+				common.push(id);
+		}
+
+		for (let i = 0; i < model.users.length; i++) {
+
+			let row = model.users[i];
+			let item = { index: i, name: (row.name || '').trim(), email: (row.email || '').trim().toLowerCase(), language: (row.language || '').trim().toLowerCase(), groups: common.slice(0) };
+			let error = '';
+			let detail = '';
+
+			// The form shows the text of every error code
+			if (!item.name)
+				error = 'name';
+			else if (!item.email.isEmail())
+				error = 'email';
+			else if (emails[item.email])
+				error = 'repeated';
+			else if (used[item.email])
+				error = 'used';
+			else if (item.language && !languages.includes(item.language)) {
+				error = 'language';
+				detail = item.language;
+			}
+
+			if (!error && row.groups) {
+				for (let name of row.groups.split(/[,;|]/)) {
+					name = name.trim();
+					if (!name)
+						continue;
+					let id = names[name.toLowerCase()];
+					if (!id) {
+						error = 'group';
+						detail = name;
+						break;
+					}
+					!item.groups.includes(id) && item.groups.push(id);
+				}
+			}
+
+			item.email && (emails[item.email] = 1);
+			item.error = error;
+			item.detail = detail;
+			!error && valid++;
+			items.push(item);
+		}
+
+		if (model.test) {
+			$.callback({ items: items, valid: valid });
+			return;
+		}
+
+		var created = 0;
+
+		for (let item of items) {
+
+			if (item.error)
+				continue;
+
+			let user = {};
+			user.id = UID();
+			user.name = item.name;
+			user.email = item.email;
+			user.language = item.language || null;
+			user.search = user.name.toSearch();
+			user.dtcreated = NOW = new Date();
+			user.token = FUNC.checksum(GUID(30));
+			user.dttoken = NOW.add('7 days');
+			user.isreset = true;
+
+			await DATA.insert('op.tbl_user', user).promise($);
+
+			for (let groupid of item.groups) {
+				let tmp = {};
+				tmp.id = user.id + groupid;
+				tmp.userid = user.id;
+				tmp.groupid = groupid;
+				await DATA.insert('op.tbl_user_group', tmp).promise($);
+			}
+
+			if (model.iswelcome && CONF.ismail) {
+				user.color = CONF.color;
+				MAIL(user.email, '@(Welcome)', 'mail/welcome', user, NOOP, user.language || CONF.language || '');
+			}
+
+			created++;
+		}
+
+		$.success(created);
+		$.audit('@(Imported users) ' + created, '@(success)');
 	}
 });
 
