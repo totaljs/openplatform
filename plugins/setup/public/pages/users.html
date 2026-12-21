@@ -3,6 +3,7 @@
 		<ui-bind path="?.checked" config="enabled .D:value && value.length >0 ">
 			<div class="toolbar">
 				<button class="exec" data-exec="?/create"><i class="ti ti-plus-circle green"></i>@(Add)</button>
+				<button class="exec hidden-xs" data-exec="?/import"><i class="ti ti-file-import"></i>@(Import)</button>
 				<button class="exec hidden-xs" data-exec="?/refresh"><i class="ti ti-sync"></i>@(Refresh)</button>
 				<button class="exec D hidden-xs" data-exec="?/assign" disabled><i class="ti ti-folder"></i>@(Assign)</button>
 				<button class="exec D" data-exec="?/remove" disabled><i class="ti ti-remove red"></i>@(Remove)</button>
@@ -37,6 +38,7 @@
 
 <ui-component name="importer" path="common.form" config="if:formuser;url:/_setup/forms/user.html"></ui-component>
 <ui-component name="importer" path="common.form" config="if:formassign;url:/_setup/forms/assign.html"></ui-component>
+<ui-component name="importer" path="common.form" config="if:formuserimport;url:/_setup/forms/userimport.html"></ui-component>
 
 <script>
 
@@ -78,6 +80,11 @@
 		exports.create = function() {
 			SET('formuser @default', { iswelcome: true });
 			SET('common.form', 'formuser');
+		};
+
+		exports.import = function() {
+			SET('formuserimport @default', { groups: [], iswelcome: true, filename: '', problem: '', preview: null });
+			SET('common.form', 'formuserimport');
 		};
 
 		exports.detail = function(row) {

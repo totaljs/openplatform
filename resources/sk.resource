@@ -295,3 +295,57 @@ Ty9z5oo      : Dvojfaktorové overenie
 T1ehwh0f     : Prihlásenie je možné dokončiť overovacím kódom nižšie.
 Te1zg8v      : Ak nešlo o vlastný pokus o prihlásenie, tento e-mail je možné ignorovať.
 T12st        : 2FA
+T1wt280r     : Používatelia online
+T15xijfj     : oproti včerajšku
+T12rd1pc     : Maximum dnes
+Ts7a5n7      : z registrovaných používateľov
+Tt8qoah      : Aktívni za 30 dní
+T1vccwlx     : Používatelia online za posledných 30 dní
+Tn8jqfx      : relácií
+T1cji78t     : Zariadenia otvorených relácií
+T1ugxx5q     : Zobraziť všetko
+Tp4ukc       : Zobraziť menej
+T135zxc9     : Otvorenia
+Ttvm2to      : Najčastejšie otvárané aplikácie
+Tk234e3      : Najvyššie maximum
+T1evwh7x     : Aplikácie a oprávnenia
+Tggh3ek      : Členovia skupiny môžu otvárať zapnuté aplikácie. Oprávnenia sa posielajú aplikácii.
+Tes555x      : Hľadaj aplikácie a oprávnenia
+T1ev5        : Všetky
+T1g5zs       : Žiadne
+Tz585pv      : Nenašli sa žiadne aplikácie
+Tf8ho1l      : Aplikácia nemá žiadne oprávnenia
+Tu1lrej      : # z # aplikácií
+T1mqppvp     : Nájdi ikonu
+T19k1zin     : Žiadna ikona nemá tento názov.
+T10ylh5b     : Ľubovoľná farba
+T19579       : Kopírovať
+T12tic5v     : Použité farby
+Tbl5jco      : Synchronizované aplikácie
+Twc6ft0      : Prístup
+T1z3         : Zapnutá
+T1p3j        : Vypnutá
+Tdvkxt6      : z otvorených relácií
+T157dmj3     : Systém
+Tfq8z59      : Importovať používateľov
+T7kzykg      : Nahraj súbor CSV so stĺpcami
+T22mv        : a
+Tz1by3b      : Povinné sú len meno a e-mail. Viac skupín oddeľ bodkočiarkou.
+Tvyu02m      : Vyber súbor CSV
+T1t53j5d     : alebo ho sem pretiahni
+Tljwnsr      : Stiahnuť vzorový súbor
+Txs5j51      : Pridať všetkých používateľov do týchto skupín
+T1azskvo     : Poslať uvítací e-mail
+T1gyv631     : Pripravené na import
+T3qpsui      : S chybami, neimportujú sa
+T1410q0      : Chyba
+T1axoqr      : Pripravené
+T2qome0      : Súbor potrebuje v prvom riadku stĺpce name a email.
+Tcc2qy       : Súbor neobsahuje žiadnych používateľov.
+Tcgelm       : Súbor môže mať najviac 1000 používateľov
+T1gmfmks     : Importovaní používatelia
+T1idg7yq     : Zadaj meno
+T1y1nc1j     : E-mailová adresa nie je platná
+Tgc9g8o      : E-mailová adresa sa v súbore opakuje
+T4zm0em      : Neznámy jazyk
+Th4or2h      : Neznáma skupina

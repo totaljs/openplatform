@@ -295,3 +295,57 @@ Ty9z5oo      : Authentification à deux facteurs
 T1ehwh0f     : Le code de vérification ci-dessous permet de terminer la connexion.
 Te1zg8v      : En l'absence de tentative de connexion, ce courriel peut être ignoré.
 T12st        : 2FA
+T1wt280r     : Utilisateurs en ligne
+T15xijfj     : par rapport à hier
+T12rd1pc     : Pic du jour
+Ts7a5n7      : des utilisateurs inscrits
+Tt8qoah      : Actifs sur 30 jours
+T1vccwlx     : Utilisateurs en ligne ces 30 derniers jours
+Tn8jqfx      : sessions
+T1cji78t     : Appareils des sessions ouvertes
+T1ugxx5q     : Tout afficher
+Tp4ukc       : Afficher moins
+T135zxc9     : Ouvertures
+Ttvm2to      : Applications les plus ouvertes
+Tk234e3      : Pic record
+T1evwh7x     : Applications et autorisations
+Tggh3ek      : Les membres du groupe peuvent ouvrir les applications activées. Les autorisations sont envoyées à l’application.
+Tes555x      : Cherche des applications et des autorisations
+T1ev5        : Toutes
+T1g5zs       : Aucune
+Tz585pv      : Aucune application trouvée
+Tf8ho1l      : L’application n’a pas d’autorisations
+Tu1lrej      : # sur # applications
+T1mqppvp     : Cherche une icône
+T19k1zin     : Aucune icône ne porte ce nom.
+T10ylh5b     : N'importe quelle couleur
+T19579       : Copier
+T12tic5v     : Couleurs utilisées
+Tbl5jco      : Apps synchronisées
+Twc6ft0      : Accès
+T1z3         : Activée
+T1p3j        : Désactivée
+Tdvkxt6      : des sessions ouvertes
+T157dmj3     : Système
+Tfq8z59      : Importer des utilisateurs
+T7kzykg      : Envoie un fichier CSV avec les colonnes
+T22mv        : et
+Tz1by3b      : Seuls le nom et l'e-mail sont obligatoires. Sépare plusieurs groupes par un point-virgule.
+Tvyu02m      : Choisis un fichier CSV
+T1t53j5d     : ou dépose-le ici
+Tljwnsr      : Télécharger un fichier d'exemple
+Txs5j51      : Ajouter tous les utilisateurs à ces groupes
+T1azskvo     : Envoyer un e-mail de bienvenue
+T1gyv631     : Prêts à importer
+T3qpsui      : Avec des erreurs, non importés
+T1410q0      : Erreur
+T1axoqr      : Prêt
+T2qome0      : Le fichier doit avoir les colonnes name et email sur la première ligne.
+Tcc2qy       : Le fichier n'a aucun utilisateur.
+Tcgelm       : Le fichier peut contenir 1000 utilisateurs au maximum
+T1gmfmks     : Utilisateurs importés
+T1idg7yq     : Saisis un nom
+T1y1nc1j     : L'adresse e-mail n'est pas valide
+Tgc9g8o      : L'adresse e-mail est répétée dans le fichier
+T4zm0em      : Langue inconnue
+Th4or2h      : Groupe inconnu

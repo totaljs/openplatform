@@ -6,5 +6,5 @@ exports.install = function() {
 };
 
 ON('ready', function() {
-	COMPONENTATOR('uilogin', 'exec,locale,intranetcss,viewbox,errorhandler,message,input,validate,choose,enter,autofill', true);
+	COMPONENTATOR('uilogin', 'exec,locale,intranetcss,viewbox,errorhandler,message,input,validate,enter,autofill', true);
 });
